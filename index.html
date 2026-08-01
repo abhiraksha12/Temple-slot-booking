@@ -1,0 +1,1672 @@
+cat > /mnt/user-data/outputs/divine-darshan.html << 'HTMLEOF'
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Divine Darshan – Temple Slot Booking</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;500;600;700&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+:root {
+  --gold:#C9922A; --gold-light:#E8B84B; --gold-pale:#F5DFA0; --gold-dim:#7A5516;
+  --saffron:#E8690A; --saffron-light:#F5904A; --crimson:#8B1A1A;
+  --ivory:#FDF8F0; --ivory-dark:#F0E8D5;
+  --dark:#1A1208; --dark-mid:#2D1F08;
+  --text-main:#2D1F08; --text-muted:#7A6240;
+  --border:rgba(201,146,42,0.25);
+  --radius:12px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Crimson Pro',Georgia,serif;background:var(--dark);color:var(--text-main);min-height:100vh;overflow-x:hidden}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;background:rgba(26,18,8,0.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 2rem;height:64px;display:flex;align-items:center;justify-content:space-between}
+.nav-brand{display:flex;align-items:center;gap:10px;cursor:pointer}
+.nav-logo{width:38px;height:38px;background:linear-gradient(135deg,var(--gold),var(--saffron));border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px}
+.nav-title{font-family:'Cinzel',serif;font-size:1.1rem;font-weight:700;color:var(--gold-light);letter-spacing:0.5px}
+.nav-links{display:flex;align-items:center;gap:0.15rem;list-style:none}
+.nav-links a{font-family:'Cinzel',serif;font-size:0.68rem;font-weight:500;color:rgba(245,223,160,0.8);text-decoration:none;padding:6px 10px;border-radius:6px;letter-spacing:0.6px;transition:all .2s;cursor:pointer}
+.nav-links a:hover,.nav-links a.active{background:rgba(201,146,42,0.18);color:var(--gold-light)}
+.nav-cta{background:linear-gradient(135deg,var(--gold),var(--saffron))!important;color:white!important;font-weight:600!important;border-radius:20px!important}
+.hamburger{display:none;background:none;border:none;color:var(--gold-light);font-size:1.5rem;cursor:pointer;padding:4px}
+@media(max-width:900px){
+  .nav-links{display:none;flex-direction:column;position:absolute;top:64px;left:0;right:0;background:rgba(22,14,4,0.98);padding:1rem;border-bottom:1px solid var(--border);z-index:300;gap:0.1rem}
+  .nav-links.open{display:flex}
+  .hamburger{display:block}
+}
+
+/* PAGES */
+.page{display:none}.page.active{display:block}
+
+/* HERO */
+.hero{
+  min-height:100vh;
+  background:
+    linear-gradient(to bottom,rgba(10,5,30,0.6) 0%,rgba(10,5,30,0.25) 35%,rgba(20,8,40,0.7) 100%),
+    url('https://images.unsplash.com/photo-1609743522653-52354461eb27?w=1800&q=85') center 20%/cover no-repeat;
+  display:flex;align-items:center;justify-content:center;
+  padding:5rem 2rem 3rem;position:relative;overflow:hidden
+}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 50% 55%,rgba(201,146,42,0.1) 0%,transparent 70%);pointer-events:none}
+.hero::after{content:'';position:absolute;bottom:0;left:0;right:0;height:120px;background:linear-gradient(transparent,var(--dark));pointer-events:none}
+.hero-content{text-align:center;max-width:860px;position:relative;z-index:1;animation:fadeUp 1s ease both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+.hero-badge{display:inline-block;background:rgba(201,146,42,0.18);border:1px solid rgba(201,146,42,0.45);color:var(--gold-light);font-family:'Cinzel',serif;font-size:0.65rem;letter-spacing:3px;font-weight:600;padding:7px 22px;border-radius:50px;margin-bottom:1.5rem;animation:fadeUp 1s .1s ease both}
+.hero h1{font-family:'Cinzel Decorative',serif;font-size:clamp(2.2rem,6vw,4.4rem);font-weight:900;color:var(--gold-pale);line-height:1.12;text-shadow:0 2px 30px rgba(0,0,0,0.6);margin-bottom:1rem;animation:fadeUp 1s .2s ease both}
+.hero h1 span{color:var(--saffron-light)}
+.hero-sub{font-size:1.2rem;color:rgba(253,248,240,0.9);font-style:italic;line-height:1.65;margin-bottom:2.5rem;animation:fadeUp 1s .3s ease both;text-shadow:0 1px 8px rgba(0,0,0,0.5)}
+.hero-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;animation:fadeUp 1s .4s ease both}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 32px;border-radius:50px;font-family:'Cinzel',serif;font-size:0.78rem;font-weight:600;letter-spacing:1px;cursor:pointer;border:none;text-decoration:none;transition:all .25s}
+.btn-gold{background:linear-gradient(135deg,var(--gold-light),var(--gold));color:var(--dark);box-shadow:0 4px 24px rgba(201,146,42,0.4)}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(201,146,42,0.55)}
+.btn-outline{background:transparent;border:1.5px solid rgba(201,146,42,0.5);color:var(--gold-pale)}
+.btn-outline:hover{background:rgba(201,146,42,0.12);border-color:var(--gold)}
+.btn-sm{padding:9px 20px;font-size:0.7rem}
+.btn-danger{background:rgba(180,40,40,0.25);color:#F08080;border:1px solid rgba(180,40,40,0.45);border-radius:50px;font-family:'Cinzel',serif;font-size:0.7rem;letter-spacing:0.5px;padding:9px 18px;cursor:pointer;transition:all .2s}
+.btn-danger:hover{background:rgba(180,40,40,0.4)}
+
+@keyframes pulse-gold{0%,100%{box-shadow:0 4px 24px rgba(201,146,42,0.4)}50%{box-shadow:0 4px 40px rgba(201,146,42,0.7),0 0 0 10px rgba(201,146,42,0.1)}}
+.pulse{animation:pulse-gold 2s infinite}
+
+/* STATS */
+.stats-strip{background:linear-gradient(90deg,var(--dark-mid),rgba(45,31,8,0.9));border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:1.5rem 2rem;display:flex;justify-content:center;gap:3rem;flex-wrap:wrap}
+.stat-item{text-align:center}
+.stat-num{font-family:'Cinzel Decorative',serif;font-size:1.8rem;color:var(--gold-light);font-weight:700}
+.stat-label{font-size:0.75rem;color:var(--text-muted);font-family:'Cinzel',serif;letter-spacing:1px}
+
+/* SECTIONS */
+.section{padding:5rem 2rem}.section-dark{background:var(--dark)}.section-warm{background:var(--dark-mid)}
+.section-header{text-align:center;margin-bottom:3.5rem}
+.section-eyebrow{font-family:'Cinzel',serif;font-size:0.65rem;letter-spacing:3px;font-weight:600;color:var(--saffron);text-transform:uppercase;display:block;margin-bottom:0.75rem}
+.section-title{font-family:'Cinzel Decorative',serif;font-size:clamp(1.5rem,4vw,2.5rem);color:var(--gold-pale);line-height:1.25}
+.divider{width:60px;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:1rem auto 0}
+
+/* CARDS */
+.card-grid{display:grid;gap:1.5rem;max-width:1100px;margin:0 auto}
+.card-grid-3{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.card-grid-4{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.card{background:rgba(45,31,8,0.7);border:1px solid var(--border);border-radius:var(--radius);padding:1.75rem;transition:all .3s;position:relative;overflow:hidden}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:0;transition:opacity .3s}
+.card:hover{border-color:rgba(201,146,42,0.5);transform:translateY(-3px)}.card:hover::before{opacity:1}
+.card-icon{font-size:2rem;margin-bottom:1rem;background:linear-gradient(135deg,var(--gold-light),var(--saffron));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.card h3{font-family:'Cinzel',serif;font-size:1rem;font-weight:600;color:var(--gold-pale);margin-bottom:0.5rem}
+.card p{font-size:0.95rem;color:var(--text-muted);line-height:1.7}
+
+/* TIMINGS */
+.timings-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:1rem;max-width:820px;margin:0 auto}
+.timing-card{background:rgba(26,18,8,0.8);border:1px solid var(--border);border-radius:10px;padding:1.25rem 1rem;text-align:center;transition:all .3s}
+.timing-card:hover{border-color:rgba(201,146,42,0.5);transform:translateY(-2px)}
+.timing-icon{font-size:1.5rem;margin-bottom:0.5rem}
+.timing-name{font-family:'Cinzel',serif;font-size:0.75rem;color:var(--gold);letter-spacing:1px;margin-bottom:0.25rem}
+.timing-time{font-size:1rem;color:var(--ivory);font-weight:300}
+
+/* GALLERY */
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.2rem;max-width:1200px;margin:0 auto}
+.gallery-item{border-radius:12px;overflow:hidden;aspect-ratio:4/3;position:relative;cursor:pointer;box-shadow:0 4px 20px rgba(0,0,0,0.4)}
+.gallery-item img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.gallery-item:hover img{transform:scale(1.08)}
+.gallery-item .gallery-caption{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(26,18,8,0.92));color:var(--gold-pale);font-family:'Cinzel',serif;font-size:0.75rem;letter-spacing:0.5px;padding:2rem 0.85rem 0.85rem}
+
+/* LIGHTBOX */
+.lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.92);z-index:800;align-items:center;justify-content:center;padding:1rem;backdrop-filter:blur(8px)}
+.lightbox.open{display:flex}
+.lightbox img{max-width:90vw;max-height:85vh;border-radius:10px;box-shadow:0 0 60px rgba(201,146,42,0.3);object-fit:contain}
+.lightbox-close{position:absolute;top:1.5rem;right:2rem;color:var(--gold-pale);font-size:2rem;cursor:pointer;background:none;border:none;line-height:1}
+.lightbox-caption{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);color:var(--gold-pale);font-family:'Cinzel',serif;font-size:0.85rem;letter-spacing:1px;text-align:center;white-space:nowrap}
+.lightbox-nav{position:absolute;top:50%;transform:translateY(-50%);background:rgba(201,146,42,0.2);border:1px solid var(--border);color:var(--gold-pale);font-size:1.5rem;width:50px;height:50px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.lightbox-nav:hover{background:rgba(201,146,42,0.4)}
+.lightbox-prev{left:1rem}.lightbox-next{right:1rem}
+
+/* GALLERY FILTERS */
+.gallery-filters{display:flex;justify-content:center;gap:.5rem;flex-wrap:wrap;margin-bottom:2rem}
+.gallery-filter-btn{font-family:'Cinzel',serif;font-size:0.7rem;letter-spacing:0.5px;padding:8px 18px;border-radius:50px;cursor:pointer;color:var(--text-muted);transition:all .2s;border:1px solid var(--border);background:rgba(26,18,8,0.6)}
+.gallery-filter-btn.active,.gallery-filter-btn:hover{background:linear-gradient(135deg,var(--gold),var(--saffron));color:var(--dark);border-color:transparent;font-weight:700}
+
+/* FORMS */
+.form-section{background:var(--dark);min-height:100vh;padding:6rem 1rem 3rem}
+.form-card{background:rgba(45,31,8,0.75);border:1px solid var(--border);border-radius:16px;padding:2.5rem;max-width:600px;margin:0 auto;box-shadow:0 24px 80px rgba(0,0,0,0.45)}
+.form-card h2{font-family:'Cinzel Decorative',serif;font-size:1.6rem;color:var(--gold-pale);text-align:center;margin-bottom:0.5rem}
+.form-card .sub{text-align:center;color:var(--text-muted);font-style:italic;margin-bottom:2rem;font-size:0.95rem}
+.form-group{margin-bottom:1.25rem}
+.form-group label{display:block;font-family:'Cinzel',serif;font-size:0.7rem;font-weight:600;color:var(--gold);letter-spacing:1px;text-transform:uppercase;margin-bottom:0.4rem}
+.form-group input,.form-group select,.form-group textarea{width:100%;padding:12px 16px;background:rgba(26,18,8,0.85);border:1px solid var(--border);border-radius:8px;color:var(--ivory);font-family:'Crimson Pro',serif;font-size:1rem;transition:border-color .2s;outline:none;-webkit-appearance:none;appearance:none}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--gold);background:rgba(26,18,8,0.98)}
+.form-group select option{background:#2D1F08}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media(max-width:600px){.form-row{grid-template-columns:1fr}}
+.form-divider{display:flex;align-items:center;gap:1rem;margin:1.5rem 0}
+.form-divider::before,.form-divider::after{content:'';flex:1;height:1px;background:var(--border)}
+.form-divider span{color:var(--text-muted);font-size:0.85rem}
+
+/* STEP INDICATOR */
+.step-indicator{display:flex;justify-content:center;gap:0;margin-bottom:2rem;max-width:400px;margin-left:auto;margin-right:auto}
+.step-dot{display:flex;align-items:center;gap:0}
+.step-circle{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Cinzel',serif;font-size:0.7rem;font-weight:700;border:2px solid var(--border);color:var(--text-muted);background:rgba(26,18,8,0.8);transition:all .3s;position:relative;z-index:1}
+.step-circle.active{border-color:var(--gold);color:var(--gold-pale);background:rgba(201,146,42,0.2)}
+.step-circle.done{border-color:var(--saffron);background:var(--saffron);color:white}
+.step-line{width:60px;height:2px;background:var(--border)}
+.step-line.done{background:var(--saffron)}
+
+/* SLOT GRID */
+.slot-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(115px,1fr));gap:0.65rem}
+.slot-btn{padding:10px 6px;border-radius:8px;border:1px solid var(--border);background:rgba(26,18,8,0.6);color:var(--ivory-dark);font-size:0.72rem;font-weight:500;cursor:pointer;text-align:center;transition:all .2s;font-family:'Cinzel',serif;position:relative}
+.slot-btn.available:hover{border-color:var(--gold);color:var(--gold);background:rgba(201,146,42,0.08)}
+.slot-btn.selected{background:var(--gold);border-color:var(--gold-light);color:var(--dark);font-weight:700}
+.slot-btn.full{opacity:0.35;cursor:not-allowed}
+.slot-available-count{font-size:0.6rem;color:var(--text-muted);margin-top:2px}
+.slot-btn.selected .slot-available-count{color:rgba(26,18,8,0.7)}
+.slot-capacity-bar{height:3px;background:rgba(26,18,8,0.5);border-radius:2px;margin-top:4px;overflow:hidden}
+.slot-capacity-fill{height:100%;border-radius:2px;transition:width .5s}
+
+/* CONFIRM CARD */
+.confirm-card{background:rgba(45,31,8,0.95);border:1px solid rgba(201,146,42,0.6);border-radius:16px;padding:2.5rem;max-width:520px;margin:0 auto;text-align:center}
+.confirm-badge{width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,var(--gold-light),var(--saffron));display:flex;align-items:center;justify-content:center;font-size:2rem;margin:0 auto 1.5rem;box-shadow:0 0 40px rgba(201,146,42,0.5)}
+#qr-container{margin:1.5rem auto;background:white;padding:14px;border-radius:10px;width:fit-content;box-shadow:0 4px 20px rgba(0,0,0,0.3)}
+.ticket-detail{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border);align-items:center}
+.ticket-detail:last-child{border-bottom:none}
+.ticket-label{color:var(--text-muted);font-size:0.83rem}
+.ticket-val{color:var(--gold-pale);font-weight:600;font-size:0.92rem;font-family:'Cinzel',serif;text-align:right}
+
+/* TOAST */
+.toast{position:fixed;top:80px;right:20px;z-index:500;background:rgba(45,31,8,0.98);border:1px solid var(--border);border-radius:12px;padding:1rem 1.5rem;min-width:280px;max-width:380px;box-shadow:0 8px 32px rgba(0,0,0,0.5);transform:translateX(120%);transition:transform .4s ease;display:flex;align-items:flex-start;gap:12px}
+.toast.show{transform:translateX(0)}
+.toast-icon{font-size:1.4rem;flex-shrink:0}
+.toast-body{flex:1}
+.toast-title{font-family:'Cinzel',serif;font-size:0.8rem;color:var(--gold-light);margin-bottom:0.2rem;font-weight:600}
+.toast-msg{font-size:0.85rem;color:var(--ivory-dark);line-height:1.4}
+.toast-close{background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:1rem;padding:0}
+.toast.success{border-color:rgba(40,160,100,0.5)}
+.toast.error{border-color:rgba(180,40,40,0.5)}
+
+/* DASHBOARD */
+.dashboard{background:var(--dark);min-height:100vh;padding:5.5rem 1rem 3rem}
+.dashboard-header{max-width:1100px;margin:0 auto 2rem;display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+.dashboard-header h2{font-family:'Cinzel Decorative',serif;font-size:1.5rem;color:var(--gold-pale)}
+.tabs{display:flex;gap:0.4rem;flex-wrap:wrap;background:rgba(45,31,8,0.6);border:1px solid var(--border);border-radius:50px;padding:5px}
+.tab{font-family:'Cinzel',serif;font-size:0.68rem;letter-spacing:0.5px;padding:7px 16px;border-radius:50px;cursor:pointer;color:var(--text-muted);transition:all .2s;border:none;background:none}
+.tab.active{background:linear-gradient(135deg,var(--gold),var(--saffron));color:var(--dark);font-weight:700}
+.booking-table{background:rgba(45,31,8,0.5);border:1px solid var(--border);border-radius:12px;overflow:hidden;max-width:1100px;margin:0 auto;overflow-x:auto}
+.booking-table table{width:100%;border-collapse:collapse;min-width:700px}
+.booking-table th{background:rgba(26,18,8,0.85);font-family:'Cinzel',serif;font-size:0.65rem;letter-spacing:1.5px;color:var(--gold);padding:0.9rem 1rem;text-align:left;font-weight:600;white-space:nowrap}
+.booking-table td{padding:0.9rem 1rem;color:var(--ivory-dark);font-size:0.87rem;border-top:1px solid rgba(201,146,42,0.08)}
+.booking-table tr:hover td{background:rgba(201,146,42,0.04)}
+
+/* STATUS BADGES */
+.status-badge{display:inline-block;padding:3px 12px;border-radius:50px;font-family:'Cinzel',serif;font-size:0.62rem;letter-spacing:0.5px;font-weight:600;white-space:nowrap}
+.status-confirmed{background:rgba(40,120,80,0.25);color:#6DDA9A;border:1px solid rgba(40,120,80,0.4)}
+.status-pending{background:rgba(201,146,42,0.2);color:var(--gold-light);border:1px solid rgba(201,146,42,0.35)}
+.status-cancelled{background:rgba(180,40,40,0.2);color:#F08080;border:1px solid rgba(180,40,40,0.35)}
+
+/* ADMIN */
+.admin-layout{display:flex;min-height:100vh}
+.admin-sidebar{width:230px;flex-shrink:0;background:rgba(18,11,2,0.99);border-right:1px solid var(--border);padding:70px 0 2rem;position:fixed;left:0;top:0;bottom:0;overflow-y:auto;z-index:150}
+.admin-sidebar .brand{padding:1rem 1.25rem 1.5rem;border-bottom:1px solid var(--border);margin-bottom:0.5rem}
+.admin-sidebar .brand span{font-family:'Cinzel',serif;font-size:0.75rem;color:var(--gold);letter-spacing:1.5px}
+.admin-nav-item{display:flex;align-items:center;gap:10px;padding:11px 1.25rem;cursor:pointer;color:var(--text-muted);font-family:'Cinzel',serif;font-size:0.72rem;letter-spacing:0.5px;transition:all .2s;border-left:2px solid transparent}
+.admin-nav-item:hover{color:var(--gold-pale);background:rgba(201,146,42,0.08)}
+.admin-nav-item.active{color:var(--gold-light);border-left-color:var(--gold);background:rgba(201,146,42,0.1)}
+.admin-nav-item .icon{font-size:1rem}
+.admin-content{margin-left:230px;flex:1;padding:6rem 2rem 3rem;background:var(--dark)}
+@media(max-width:900px){.admin-sidebar{display:none}.admin-content{margin-left:0}}
+.admin-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1rem;margin-bottom:2rem}
+.stat-card{background:rgba(45,31,8,0.6);border:1px solid var(--border);border-radius:12px;padding:1.5rem}
+.stat-card .s-label{font-family:'Cinzel',serif;font-size:0.63rem;letter-spacing:1.5px;color:var(--text-muted);text-transform:uppercase;margin-bottom:0.5rem}
+.stat-card .s-value{font-family:'Cinzel Decorative',serif;font-size:2rem;color:var(--gold-light);font-weight:700}
+.stat-card .s-change{font-size:0.78rem;color:#6DDA9A;margin-top:0.25rem}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.8);display:flex;align-items:center;justify-content:center;z-index:400;padding:1rem;backdrop-filter:blur(4px)}
+.modal{background:var(--dark-mid);border:1px solid var(--border);border-radius:16px;padding:2rem;max-width:480px;width:100%;position:relative;box-shadow:0 24px 60px rgba(0,0,0,0.6)}
+.modal-close{position:absolute;top:1rem;right:1rem;background:none;border:none;color:var(--text-muted);font-size:1.3rem;cursor:pointer;transition:color .2s}
+.modal-close:hover{color:var(--gold)}
+
+/* PILLS */
+.pill{display:inline-block;padding:3px 10px;border-radius:50px;font-size:0.7rem;font-family:'Cinzel',serif}
+.pill-vip{background:rgba(201,146,42,0.2);color:var(--gold-light);border:1px solid rgba(201,146,42,0.35)}
+.pill-normal{background:rgba(120,120,180,0.15);color:#A0A0E0;border:1px solid rgba(120,120,180,0.25)}
+.pill-special{background:rgba(180,60,60,0.2);color:#F0A0A0;border:1px solid rgba(180,60,60,0.3)}
+
+/* ALERTS */
+.alert{border-radius:8px;padding:12px 16px;margin-bottom:1rem;font-size:0.9rem}
+.alert-success{background:rgba(40,120,80,0.2);border:1px solid rgba(40,120,80,0.4);color:#6DDA9A}
+.alert-error{background:rgba(180,40,40,0.2);border:1px solid rgba(180,40,40,0.4);color:#F08080}
+.alert-info{background:rgba(201,146,42,0.15);border:1px solid rgba(201,146,42,0.35);color:var(--gold-light)}
+
+.back-btn{display:inline-flex;align-items:center;gap:6px;color:var(--gold);font-family:'Cinzel',serif;font-size:0.72rem;letter-spacing:0.5px;cursor:pointer;margin-bottom:1.5rem;background:none;border:none;transition:color .2s}
+.back-btn:hover{color:var(--gold-light)}
+
+.progress-bar{background:rgba(26,18,8,0.8);border-radius:50px;height:6px;overflow:hidden;margin:.4rem 0}
+.progress-fill{height:100%;border-radius:50px;transition:width .6s ease}
+
+/* FOOTER */
+footer{background:rgba(15,9,2,0.98);border-top:1px solid var(--border);padding:3rem 2rem 1.5rem;text-align:center}
+.footer-brand{font-family:'Cinzel Decorative',serif;font-size:1.3rem;color:var(--gold-pale);margin-bottom:0.5rem}
+.footer-links{display:flex;justify-content:center;gap:1.5rem;flex-wrap:wrap;margin:1rem 0}
+.footer-links a{font-family:'Cinzel',serif;font-size:0.7rem;color:var(--text-muted);text-decoration:none;cursor:pointer;transition:color .2s}
+.footer-links a:hover{color:var(--gold)}
+.footer-copy{font-size:0.78rem;color:var(--text-muted);margin-top:1.5rem}
+.footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1.5rem;max-width:900px;margin:0 auto 2rem;text-align:left}
+.footer-col h4{font-family:'Cinzel',serif;font-size:0.75rem;letter-spacing:1.5px;color:var(--gold);margin-bottom:0.75rem}
+.footer-col p,.footer-col a{font-size:0.85rem;color:var(--text-muted);line-height:2;display:block;text-decoration:none;cursor:pointer;transition:color .2s}
+.footer-col a:hover{color:var(--gold-pale)}
+
+.about-hero{background:linear-gradient(to bottom,rgba(26,18,8,0.55) 0%,rgba(26,18,8,0.85) 100%),url('https://images.unsplash.com/photo-1600693861556-3e73c81b2ae1?w=1800&q=85') center/cover no-repeat;padding:9rem 2rem 5rem;text-align:center}
+.about-hero h1{font-family:'Cinzel Decorative',serif;font-size:clamp(2rem,5vw,3.5rem);color:var(--gold-pale);margin-bottom:1rem}
+.about-hero p{font-size:1.15rem;color:rgba(253,248,240,0.85);max-width:650px;margin:0 auto;font-style:italic}
+
+.contact-hero{background:linear-gradient(rgba(26,18,8,0.65),rgba(26,18,8,0.9)),url('https://images.unsplash.com/photo-1609743522653-52354461eb27?w=1600&q=80') center/cover;padding:8rem 2rem 4rem;text-align:center}
+.contact-hero h1{font-family:'Cinzel Decorative',serif;font-size:clamp(2rem,4vw,3rem);color:var(--gold-pale)}
+
+.feedback-card{background:rgba(45,31,8,0.6);border:1px solid var(--border);border-radius:10px;padding:1.25rem;margin-bottom:1rem}
+.feedback-card .fb-meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem;flex-wrap:wrap;gap:0.5rem}
+.feedback-card .fb-name{font-family:'Cinzel',serif;font-size:0.8rem;color:var(--gold-light)}
+.feedback-card .fb-subject{font-size:0.72rem;color:var(--text-muted)}
+.feedback-card .fb-time{font-size:0.7rem;color:var(--text-muted)}
+.feedback-card .fb-msg{font-size:0.9rem;color:var(--ivory-dark);line-height:1.6}
+.fb-new{border-color:rgba(201,146,42,0.5)}
+.fb-badge{background:rgba(201,146,42,0.2);color:var(--gold-light);border:1px solid rgba(201,146,42,0.35);font-family:'Cinzel',serif;font-size:0.6rem;letter-spacing:0.5px;padding:2px 8px;border-radius:50px}
+
+.scroll-reveal{opacity:0;transform:translateY(20px);transition:all .7s}
+.scroll-reveal.visible{opacity:1;transform:none}
+
+.badge-count{background:var(--saffron);color:white;border-radius:50%;width:18px;height:18px;font-size:0.6rem;display:inline-flex;align-items:center;justify-content:center;font-weight:700;margin-left:4px;font-family:sans-serif}
+
+@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+#pay-overlay{display:none}
+#pay-overlay.active{display:flex}
+</style>
+</head>
+<body>
+
+<!-- TOAST -->
+<div id="toast" class="toast">
+  <div class="toast-icon" id="toast-icon">🪷</div>
+  <div class="toast-body">
+    <div class="toast-title" id="toast-title">Notification</div>
+    <div class="toast-msg" id="toast-msg"></div>
+  </div>
+  <button class="toast-close" onclick="hideToast()">✕</button>
+</div>
+
+<!-- LIGHTBOX -->
+<div id="lightbox" class="lightbox" onclick="closeLightbox(event)">
+  <button class="lightbox-close" onclick="closeLightboxDirect()">✕</button>
+  <button class="lightbox-nav lightbox-prev" onclick="lightboxNav(-1)">‹</button>
+  <img id="lightbox-img" src="" alt="">
+  <button class="lightbox-nav lightbox-next" onclick="lightboxNav(1)">›</button>
+  <div class="lightbox-caption" id="lightbox-caption"></div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand" onclick="showPage('home')">
+    <div class="nav-logo">🪷</div>
+    <span class="nav-title">Divine Darshan</span>
+  </div>
+  <ul class="nav-links" id="nav-links">
+    <li><a onclick="nav('home')" id="nav-home" class="active">Home</a></li>
+    <li><a onclick="nav('about')" id="nav-about">About</a></li>
+    <li><a onclick="nav('gallery')" id="nav-gallery">Gallery</a></li>
+    <li><a onclick="requireLogin('booking')" id="nav-book">Book Slot</a></li>
+    <li><a onclick="requireLogin('dashboard')" id="nav-dash">My Bookings</a></li>
+    <li><a onclick="nav('contact')" id="nav-contact">Contact</a></li>
+    <li><a onclick="nav('admin')" id="nav-admin">Admin</a></li>
+    <li id="nav-auth-btn"><a onclick="nav('login')" class="nav-cta">Login</a></li>
+    <li id="nav-user-btn" style="display:none">
+      <a id="nav-user-name" style="color:var(--gold-light);font-size:0.68rem;padding:6px 10px;cursor:default"></a>
+      <a onclick="logout()" class="nav-cta" style="background:rgba(139,26,26,0.7)!important">Logout</a>
+    </li>
+  </ul>
+  <button class="hamburger" onclick="toggleNav()">☰</button>
+</nav>
+
+<!-- ═══ HOME ═══ -->
+<div id="page-home" class="page active">
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">🪷 JAI JAGANNATH • JAI SHRI KRISHNA • DIVINE BLESSINGS AWAIT</div>
+      <h1>Book Your Sacred <span>Darshan</span> Online</h1>
+      <p class="hero-sub">Skip the queues. Secure your divine appointment with Lord Jagannath.<br>Experience eternal bliss — one blessed slot at a time.</p>
+      <div class="hero-btns">
+        <button class="btn btn-gold pulse" onclick="requireLogin('booking')">🙏 Book Darshan Slot</button>
+        <button class="btn btn-outline" onclick="nav('about')">Explore the Temple</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="stats-strip">
+    <div class="stat-item"><div class="stat-num" id="home-total-bookings">2,847</div><div class="stat-label">Total Bookings Made</div></div>
+    <div class="stat-item"><div class="stat-num">12L+</div><div class="stat-label">Devotees Served</div></div>
+    <div class="stat-item"><div class="stat-num">50+</div><div class="stat-label">Annual Festivals</div></div>
+    <div class="stat-item"><div class="stat-num">12th</div><div class="stat-label">Century Temple</div></div>
+  </div>
+
+  <section class="section section-warm">
+    <div class="section-header">
+      <span class="section-eyebrow">Daily Schedule</span>
+      <h2 class="section-title">Temple Timings & Rituals</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="timings-grid">
+      <div class="timing-card"><div class="timing-icon">🌅</div><div class="timing-name">Mangala Arati</div><div class="timing-time">5:00 AM – 6:00 AM</div></div>
+      <div class="timing-card"><div class="timing-icon">🌄</div><div class="timing-name">Dwara Phita</div><div class="timing-time">7:00 AM – 7:30 AM</div></div>
+      <div class="timing-card"><div class="timing-icon">🌞</div><div class="timing-name">Sakala Dhupa</div><div class="timing-time">10:00 AM – 11:00 AM</div></div>
+      <div class="timing-card"><div class="timing-icon">🌿</div><div class="timing-name">Madhyanha Dhupa</div><div class="timing-time">12:00 PM – 1:00 PM</div></div>
+      <div class="timing-card"><div class="timing-icon">🌇</div><div class="timing-name">Sandhya Arati</div><div class="timing-time">7:00 PM – 8:00 PM</div></div>
+      <div class="timing-card"><div class="timing-icon">🌙</div><div class="timing-name">Bada Singara</div><div class="timing-time">10:00 PM – 11:00 PM</div></div>
+    </div>
+  </section>
+
+  <section class="section section-dark">
+    <div class="section-header">
+      <span class="section-eyebrow">Why Book Online</span>
+      <h2 class="section-title">A Seamless Divine Experience</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="card-grid card-grid-3">
+      <div class="card scroll-reveal"><div class="card-icon">📱</div><h3>Instant Booking</h3><p>Book your darshan slot in seconds from anywhere. No standing in long lines under the sun.</p></div>
+      <div class="card scroll-reveal"><div class="card-icon">📲</div><h3>Real QR Ticket</h3><p>Receive a scannable QR code ticket instantly. Show at the temple gate for hassle-free entry.</p></div>
+      <div class="card scroll-reveal"><div class="card-icon">⚡</div><h3>Live Availability</h3><p>Real-time slot availability updates. Seats reduce as bookings are made — book fast!</p></div>
+      <div class="card scroll-reveal"><div class="card-icon">💫</div><h3>VIP Darshan</h3><p>Book special VIP darshan for a closer, more intimate divine blessing experience.</p></div>
+      <div class="card scroll-reveal"><div class="card-icon">🔄</div><h3>Easy Reschedule</h3><p>Plans changed? Reschedule your booking up to 24 hours before, free of charge.</p></div>
+      <div class="card scroll-reveal"><div class="card-icon">🙏</div><h3>Donation Portal</h3><p>Contribute to temple maintenance and receive a digital prasad acknowledgment certificate.</p></div>
+    </div>
+  </section>
+
+  <section class="section section-warm">
+    <div class="section-header">
+      <span class="section-eyebrow">Festivals 2025</span>
+      <h2 class="section-title">Upcoming Sacred Events</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="card-grid card-grid-4">
+      <div class="card" style="text-align:center"><div style="font-size:2.5rem;margin-bottom:.75rem">🎪</div><h3>Rath Yatra</h3><p style="color:var(--gold-light);font-size:0.85rem;margin:.25rem 0">July 6, 2025</p><p>The grand chariot procession of Lord Jagannath across Puri.</p><button class="btn btn-outline btn-sm" style="margin-top:1rem;width:100%" onclick="requireLogin('booking')">Book Slot</button></div>
+      <div class="card" style="text-align:center"><div style="font-size:2.5rem;margin-bottom:.75rem">🌸</div><h3>Snana Yatra</h3><p style="color:var(--gold-light);font-size:0.85rem;margin:.25rem 0">June 11, 2025</p><p>Holy bathing ceremony of the divine trinity.</p><button class="btn btn-outline btn-sm" style="margin-top:1rem;width:100%" onclick="requireLogin('booking')">Book Slot</button></div>
+      <div class="card" style="text-align:center"><div style="font-size:2.5rem;margin-bottom:.75rem">🪔</div><h3>Kartika Purnima</h3><p style="color:var(--gold-light);font-size:0.85rem;margin:.25rem 0">Nov 15, 2025</p><p>Thousand-lamp festival illuminating the sacred grounds.</p><button class="btn btn-outline btn-sm" style="margin-top:1rem;width:100%" onclick="requireLogin('booking')">Book Slot</button></div>
+      <div class="card" style="text-align:center"><div style="font-size:2.5rem;margin-bottom:.75rem">🌺</div><h3>Navakalebara</h3><p style="color:var(--gold-light);font-size:0.85rem;margin:.25rem 0">Aug 20, 2025</p><p>Sacred renewal ceremony — the idols are reborn.</p><button class="btn btn-outline btn-sm" style="margin-top:1rem;width:100%" onclick="requireLogin('booking')">Book Slot</button></div>
+    </div>
+  </section>
+
+  <section class="section section-dark">
+    <div class="section-header">
+      <span class="section-eyebrow">Devotee Voices</span>
+      <h2 class="section-title">Blessings of Our Devotees</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="card-grid card-grid-3">
+      <div class="card"><div style="color:var(--gold-light);font-size:1.1rem;margin-bottom:.75rem">★★★★★</div><p style="font-style:italic;margin-bottom:1rem">"Booking online was effortless! Got a QR ticket in seconds and walked straight into darshan. No queue at all — truly divine!"</p><div style="font-family:'Cinzel',serif;font-size:0.78rem;color:var(--gold)">— Priya Sharma, Delhi</div></div>
+      <div class="card"><div style="color:var(--gold-light);font-size:1.1rem;margin-bottom:.75rem">★★★★★</div><p style="font-style:italic;margin-bottom:1rem">"The VIP darshan experience was absolutely divine. The QR ticket made entry so smooth. Jai Jagannath!"</p><div style="font-family:'Cinzel',serif;font-size:0.78rem;color:var(--gold)">— Rajan Nair, Mumbai</div></div>
+      <div class="card"><div style="color:var(--gold-light);font-size:1.1rem;margin-bottom:.75rem">★★★★★</div><p style="font-style:italic;margin-bottom:1rem">"Rescheduled my booking in 30 seconds when plans changed. Best temple booking system in India!"</p><div style="font-family:'Cinzel',serif;font-size:0.78rem;color:var(--gold)">— Sunita Patel, Bengaluru</div></div>
+    </div>
+  </section>
+
+  <footer>
+    <div style="font-size:2rem;margin-bottom:.75rem">🪷</div>
+    <div class="footer-brand">Divine Darshan</div>
+    <p style="color:var(--text-muted);font-style:italic;font-size:0.9rem;margin-bottom:1.5rem">Bringing devotees closer to the eternal divine</p>
+    <div class="footer-grid">
+      <div class="footer-col"><h4>Navigation</h4><a onclick="nav('home')">Home</a><a onclick="nav('about')">About Temple</a><a onclick="nav('gallery')">Gallery</a><a onclick="requireLogin('booking')">Book Slot</a></div>
+      <div class="footer-col"><h4>Account</h4><a onclick="requireLogin('dashboard')">My Bookings</a><a onclick="nav('login')">Login</a><a onclick="nav('register')">Register</a><a onclick="nav('contact')">Contact Us</a></div>
+      <div class="footer-col"><h4>Temple Info</h4><p>Shree Jagannath Temple</p><p>Puri, Odisha 752001</p><p>+91 6752 231 234</p><p>darshan@jagannath.org</p></div>
+      <div class="footer-col"><h4>Timings</h4><p>Open: 5:00 AM – 11:00 PM</p><p>VIP: 9:00 AM – 11:00 AM</p><p>Special Puja: By booking</p><p>Closed: No closing days</p></div>
+    </div>
+    <div style="border-top:1px solid var(--border);padding-top:1.5rem">
+      <div class="footer-links"><a onclick="nav('home')">Home</a><a onclick="nav('about')">About</a><a onclick="nav('gallery')">Gallery</a><a onclick="requireLogin('booking')">Book</a><a onclick="nav('contact')">Contact</a><a onclick="nav('admin')">Admin</a></div>
+      <div class="footer-copy">© 2025 Divine Darshan. All rights reserved. | Shree Jagannath Temple, Puri, Odisha</div>
+    </div>
+  </footer>
+</div>
+
+<!-- ═══ LOGIN ═══ -->
+<div id="page-login" class="page">
+  <div class="form-section" style="background:linear-gradient(rgba(26,18,8,0.9),rgba(26,18,8,0.95)),url('https://images.unsplash.com/photo-1609743522653-52354461eb27?w=800') center/cover fixed">
+    <div class="form-card">
+      <div style="text-align:center;margin-bottom:1.5rem;font-size:2.8rem">🪷</div>
+      <h2>Welcome Back</h2>
+      <p class="sub">Login to book your sacred darshan slot</p>
+      <div id="login-alert"></div>
+      <div class="form-group"><label>Email Address</label><input type="email" id="login-email" placeholder="your@email.com" onkeydown="if(event.key==='Enter')doLogin()"></div>
+      <div class="form-group"><label>Password</label><input type="password" id="login-pass" placeholder="Enter your password" onkeydown="if(event.key==='Enter')doLogin()"></div>
+      <button class="btn btn-gold" style="width:100%;margin-top:.5rem;border-radius:8px;justify-content:center" onclick="doLogin()">🙏 Login to Divine Darshan</button>
+      <div class="form-divider"><span>or</span></div>
+      <p style="text-align:center;color:var(--text-muted);font-size:0.9rem">New devotee? <a onclick="nav('register')" style="color:var(--gold);cursor:pointer;font-weight:600">Create Account</a></p>
+      <div style="background:rgba(26,18,8,0.6);border:1px solid var(--border);border-radius:8px;padding:1rem;margin-top:1.5rem">
+        <p style="font-family:'Cinzel',serif;font-size:0.65rem;letter-spacing:1px;color:var(--gold);margin-bottom:0.5rem">DEMO CREDENTIALS</p>
+        <p style="font-size:0.8rem;color:var(--text-muted)">Admin: admin@temple.com / admin123</p>
+        <p style="font-size:0.8rem;color:var(--text-muted)">User: user@temple.com / user123</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ REGISTER ═══ -->
+<div id="page-register" class="page">
+  <div class="form-section" style="background:linear-gradient(rgba(26,18,8,0.9),rgba(26,18,8,0.95)),url('https://images.unsplash.com/photo-1609743522653-52354461eb27?w=800') center/cover fixed">
+    <div class="form-card">
+      <div style="text-align:center;margin-bottom:1.5rem;font-size:2.8rem">🪷</div>
+      <h2>Join Divine Darshan</h2>
+      <p class="sub">Create your devotee account — free forever</p>
+      <div id="reg-alert"></div>
+      <div class="form-row">
+        <div class="form-group"><label>First Name</label><input type="text" id="reg-fname" placeholder="Rama"></div>
+        <div class="form-group"><label>Last Name</label><input type="text" id="reg-lname" placeholder="Krishnan"></div>
+      </div>
+      <div class="form-group"><label>Email Address</label><input type="email" id="reg-email" placeholder="your@email.com"></div>
+      <div class="form-group"><label>Phone Number</label><input type="tel" id="reg-phone" placeholder="+91 98765 43210"></div>
+      <div class="form-row">
+        <div class="form-group"><label>Password</label><input type="password" id="reg-pass" placeholder="Min 6 characters"></div>
+        <div class="form-group"><label>Confirm Password</label><input type="password" id="reg-cpass" placeholder="Repeat password"></div>
+      </div>
+      <button class="btn btn-gold" style="width:100%;margin-top:.5rem;border-radius:8px;justify-content:center" onclick="doRegister()">🙏 Create Account</button>
+      <p style="text-align:center;color:var(--text-muted);font-size:0.9rem;margin-top:1rem">Already registered? <a onclick="nav('login')" style="color:var(--gold);cursor:pointer;font-weight:600">Login here</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ BOOKING ═══ -->
+<div id="page-booking" class="page">
+  <div class="form-section">
+    <!-- STEP 1 -->
+    <div id="booking-step1">
+      <div class="form-card">
+        <button class="back-btn" onclick="nav('home')">← Back to Home</button>
+        <div class="step-indicator">
+          <div class="step-dot"><div class="step-circle active">1</div></div>
+          <div class="step-line"></div>
+          <div class="step-dot"><div class="step-circle">2</div></div>
+          <div class="step-line"></div>
+          <div class="step-dot"><div class="step-circle">3</div></div>
+          <div class="step-line"></div>
+          <div class="step-dot"><div class="step-circle">4</div></div>
+        </div>
+        <h2>Book Darshan Slot</h2>
+        <p class="sub">Select your temple, date &amp; time slot</p>
+        <div class="form-group">
+          <label>Select Temple</label>
+          <select id="b-temple" onchange="updateTempleInfo()">
+            <option value="">-- Choose Temple --</option>
+            <option value="jagannath">Shree Jagannath Temple, Puri</option>
+            <option value="lingaraj">Lingaraj Temple, Bhubaneswar</option>
+            <option value="konark">Sun Temple, Konark</option>
+            <option value="kalijai">Kalijai Temple, Chilika</option>
+          </select>
+        </div>
+        <div id="temple-info" style="display:none;background:rgba(26,18,8,0.6);border:1px solid var(--border);border-radius:8px;padding:1rem;margin-bottom:1.25rem">
+          <div id="temple-desc" style="color:var(--gold-pale);font-size:0.9rem;line-height:1.7"></div>
+        </div>
+        <div class="form-group">
+          <label>Darshan Type</label>
+          <select id="b-type" onchange="updatePricingInfo()">
+            <option value="normal">Normal Darshan — Free</option>
+            <option value="vip">VIP Darshan — ₹500 per person</option>
+            <option value="special">Special Puja Darshan — ₹1,500 per person</option>
+          </select>
+        </div>
+        <div id="pricing-info" style="background:rgba(201,146,42,0.08);border:1px solid rgba(201,146,42,0.2);border-radius:8px;padding:10px 14px;margin-bottom:1.25rem;font-size:0.85rem;color:var(--gold-pale);display:none"></div>
+        <div class="form-row">
+          <div class="form-group"><label>Select Date</label><input type="date" id="b-date" onchange="loadSlots()"></div>
+          <div class="form-group"><label>Number of Devotees</label><input type="number" id="b-devotees" value="1" min="1" max="10"></div>
+        </div>
+        <div id="slot-section" style="display:none">
+          <div class="form-group">
+            <label>Select Time Slot <span style="color:var(--text-muted);font-size:0.65rem;text-transform:none;letter-spacing:0;font-weight:400">— slots update in real-time</span></label>
+            <div class="slot-grid" id="slot-grid"></div>
+            <div style="display:flex;gap:1.5rem;margin-top:.75rem;flex-wrap:wrap">
+              <div style="display:flex;align-items:center;gap:6px;font-size:0.75rem;color:var(--text-muted)"><div style="width:14px;height:14px;background:rgba(26,18,8,0.6);border:1px solid var(--border);border-radius:3px"></div> Available</div>
+              <div style="display:flex;align-items:center;gap:6px;font-size:0.75rem;color:var(--text-muted)"><div style="width:14px;height:14px;background:var(--gold);border-radius:3px"></div> Selected</div>
+              <div style="display:flex;align-items:center;gap:6px;font-size:0.75rem;color:var(--text-muted)"><div style="width:14px;height:14px;background:rgba(180,40,40,0.3);border:1px solid rgba(180,40,40,0.4);border-radius:3px"></div> Full</div>
+            </div>
+          </div>
+        </div>
+        <button class="btn btn-gold" style="width:100%;border-radius:8px;margin-top:.75rem;justify-content:center" onclick="goToStep2()">Continue to Details →</button>
+      </div>
+    </div>
+
+    <!-- STEP 2 -->
+    <div id="booking-step2" style="display:none">
+      <div class="form-card">
+        <button class="back-btn" onclick="showStep(1)">← Back</button>
+        <div class="step-indicator">
+          <div class="step-dot"><div class="step-circle done">✓</div></div>
+          <div class="step-line done"></div>
+          <div class="step-dot"><div class="step-circle active">2</div></div>
+          <div class="step-line"></div>
+          <div class="step-dot"><div class="step-circle">3</div></div>
+          <div class="step-line"></div>
+          <div class="step-dot"><div class="step-circle">4</div></div>
+        </div>
+        <h2>Devotee Details</h2>
+        <p class="sub">Enter primary devotee information</p>
+        <div class="form-group"><label>Full Name (as per ID)</label><input type="text" id="b-name" placeholder="Your full name"></div>
+        <div class="form-group"><label>Aadhaar / Passport / ID No.</label><input type="text" id="b-id" placeholder="XXXX XXXX XXXX"></div>
+        <div class="form-row">
+          <div class="form-group"><label>Phone Number</label><input type="tel" id="b-phone" placeholder="+91 ..."></div>
+          <div class="form-group">
+            <label>State / Country</label>
+            <select id="b-state">
+              <option>Odisha</option><option>West Bengal</option><option>Andhra Pradesh</option>
+              <option>Karnataka</option><option>Tamil Nadu</option><option>Maharashtra</option>
+              <option>Delhi</option><option>Gujarat</option><option>Rajasthan</option>
+              <option>Outside India</option><option>Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group"><label>Special Requests (Optional)</label><textarea id="b-special" rows="3" placeholder="Accessibility needs, wheelchair, prasad requests..."></textarea></div>
+        <div style="background:rgba(26,18,8,0.7);border:1px solid var(--border);border-radius:10px;padding:1.25rem;margin:1.25rem 0">
+          <div style="font-family:'Cinzel',serif;font-size:0.68rem;letter-spacing:1.5px;color:var(--gold);margin-bottom:.75rem">BOOKING SUMMARY</div>
+          <div id="booking-summary-text" style="color:var(--ivory-dark);font-size:0.9rem;line-height:2"></div>
+        </div>
+        <button class="btn btn-gold" style="width:100%;border-radius:8px;justify-content:center" onclick="goToStep3()">Proceed to Payment →</button>
+      </div>
+    </div>
+
+    <!-- STEP 3 -->
+    <div id="booking-step3" style="display:none">
+      <div class="form-card">
+        <button class="back-btn" onclick="showStep(2)">← Back</button>
+        <div class="step-indicator">
+          <div class="step-dot"><div class="step-circle done">✓</div></div>
+          <div class="step-line done"></div>
+          <div class="step-dot"><div class="step-circle done">✓</div></div>
+          <div class="step-line done"></div>
+          <div class="step-dot"><div class="step-circle active">3</div></div>
+          <div class="step-line"></div>
+          <div class="step-dot"><div class="step-circle">4</div></div>
+        </div>
+        <h2>Payment</h2>
+        <p class="sub">Complete your secure payment</p>
+        <div style="text-align:center;margin:1.5rem 0;background:rgba(26,18,8,0.6);border:1px solid var(--border);border-radius:10px;padding:1.25rem">
+          <div style="font-size:0.75rem;color:var(--text-muted);font-family:'Cinzel',serif;letter-spacing:1px;margin-bottom:.25rem">TOTAL AMOUNT</div>
+          <div id="pay-amount" style="font-family:'Cinzel Decorative',serif;font-size:2.8rem;color:var(--gold-light)">₹0</div>
+          <div id="pay-breakdown" style="font-size:0.8rem;color:var(--text-muted);margin-top:.25rem"></div>
+        </div>
+        <div class="form-group">
+          <label>Payment Method</label>
+          <select id="pay-method" onchange="updatePaymentUI()">
+            <option value="upi">UPI Payment (Recommended)</option>
+            <option value="card">Credit / Debit Card</option>
+            <option value="netbanking">Net Banking</option>
+            <option value="wallet">Mobile Wallet</option>
+          </select>
+        </div>
+        <div id="payment-fields"></div>
+        <div style="display:flex;align-items:flex-start;gap:10px;margin:1rem 0;background:rgba(201,146,42,0.07);border:1px solid var(--border);border-radius:8px;padding:12px">
+          <input type="checkbox" id="donation-check" style="width:auto;margin-top:4px">
+          <label for="donation-check" style="color:var(--ivory-dark);font-size:0.9rem;cursor:pointer;font-family:inherit;text-transform:none;letter-spacing:0"><strong style="color:var(--gold-light)">Add ₹51 donation</strong> to Jagannath Temple seva fund — receive a digital prasad certificate</label>
+        </div>
+        <button class="btn btn-gold" style="width:100%;border-radius:8px;margin-top:1rem;justify-content:center;font-size:0.85rem" onclick="processPayment()">🙏 Pay & Confirm Booking</button>
+        <p style="text-align:center;font-size:0.75rem;color:var(--text-muted);margin-top:1rem">🔒 Secured by Razorpay &nbsp;|&nbsp; 256-bit SSL Encrypted</p>
+      </div>
+    </div>
+
+    <!-- STEP 4 -->
+    <div id="booking-step4" style="display:none">
+      <div style="padding:2rem 1rem;max-width:560px;margin:0 auto">
+        <div class="confirm-card">
+          <div class="confirm-badge">✅</div>
+          <h2 style="font-family:'Cinzel Decorative',serif;color:var(--gold-pale);margin-bottom:.25rem">Booking Confirmed!</h2>
+          <p style="color:var(--text-muted);font-style:italic;margin-bottom:1.5rem">Jai Jagannath! Your darshan slot is now secured.</p>
+          <div id="qr-container"><div id="qrcode"></div></div>
+          <p style="font-size:0.75rem;color:var(--text-muted);margin:.6rem 0 1.5rem">Scan this QR code at the temple gate for entry</p>
+          <div id="ticket-details" style="text-align:left;margin-bottom:1.5rem;border-top:1px solid var(--border);padding-top:1rem"></div>
+          <div style="background:rgba(40,120,80,0.15);border:1px solid rgba(40,120,80,0.35);border-radius:8px;padding:12px;margin-bottom:1.5rem;font-size:0.85rem;color:#6DDA9A">✅ Confirmation sent to your email &amp; phone number on record</div>
+          <div style="display:flex;gap:.75rem;flex-wrap:wrap;justify-content:center">
+            <button class="btn btn-gold btn-sm" onclick="downloadTicket()">⬇ Download Ticket</button>
+            <button class="btn btn-outline btn-sm" onclick="nav('dashboard')">My Bookings</button>
+            <button class="btn btn-outline btn-sm" onclick="nav('home')">Back to Home</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ DASHBOARD ═══ -->
+<div id="page-dashboard" class="page">
+  <div class="dashboard">
+    <div class="dashboard-header">
+      <div>
+        <h2>My Bookings</h2>
+        <p style="color:var(--text-muted);font-size:0.9rem;margin-top:4px" id="dash-welcome">Welcome, Devotee</p>
+      </div>
+      <div style="display:flex;gap:.75rem;flex-wrap:wrap;align-items:center">
+        <div class="tabs">
+          <button class="tab active" onclick="filterBookings('all',this)">All</button>
+          <button class="tab" onclick="filterBookings('confirmed',this)">Confirmed</button>
+          <button class="tab" onclick="filterBookings('pending',this)">Pending</button>
+          <button class="tab" onclick="filterBookings('cancelled',this)">Cancelled</button>
+        </div>
+        <button class="btn btn-gold btn-sm" onclick="requireLogin('booking')">+ New Booking</button>
+      </div>
+    </div>
+    <div style="max-width:1100px;margin:0 auto 2rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1rem">
+      <div class="stat-card"><div class="s-label">Total Bookings</div><div class="s-value" id="dash-total">0</div></div>
+      <div class="stat-card"><div class="s-label">Upcoming</div><div class="s-value" id="dash-upcoming" style="color:#6DDA9A">0</div></div>
+      <div class="stat-card"><div class="s-label">Completed</div><div class="s-value" id="dash-completed" style="color:var(--gold-light)">0</div></div>
+      <div class="stat-card"><div class="s-label">Total Donated</div><div class="s-value" id="dash-donated" style="color:var(--saffron-light)">₹0</div></div>
+    </div>
+    <div class="booking-table">
+      <table><thead><tr><th>Booking ID</th><th>Temple</th><th>Date & Time</th><th>Type</th><th>Devotees</th><th>Amount</th><th>Status</th><th>Actions</th></tr></thead>
+      <tbody id="bookings-tbody"></tbody></table>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ ABOUT ═══ -->
+<div id="page-about" class="page">
+  <div class="about-hero">
+    <span class="section-eyebrow">12th Century Wonder</span>
+    <h1>Shree Jagannath Temple</h1>
+    <p>One of the four sacred Char Dhams — the eternal abode of Lord Jagannath, Lord of the Universe</p>
+  </div>
+  <div style="background:var(--dark-mid);padding:4rem 2rem">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2rem;max-width:1000px;margin:0 auto">
+      <div class="card scroll-reveal"><div class="card-icon">🏛️</div><h3>Historical Significance</h3><p>Built in the 12th century CE by King Anantavarman Chodaganga Deva of the Eastern Ganga dynasty, the Jagannath Temple is a supreme specimen of Kalinga architecture and a UNESCO-recognised monument of global heritage.</p></div>
+      <div class="card scroll-reveal"><div class="card-icon">🕌</div><h3>Majestic Architecture</h3><p>Rising 65 metres high, the temple complex spans 10 acres with over 120 subsidiary temples. The main shikhara is crowned by the sacred Nilachakra — the blue wheel of Lord Vishnu, visible for miles around.</p></div>
+      <div class="card scroll-reveal"><div class="card-icon">🪷</div><h3>The Divine Trinity</h3><p>The temple enshrines Lord Jagannath (Vishnu), his elder brother Balabhadra, and sister Subhadra. These unique wooden forms are periodically renewed in the secret Navakalebara ceremony — a marvel of living tradition.</p></div>
+      <div class="card scroll-reveal"><div class="card-icon">🎪</div><h3>Rath Yatra Festival</h3><p>The world's greatest chariot festival — Rath Yatra — draws millions of devotees annually. Three enormous wooden chariots carry the deities through the streets of Puri in a glorious divine procession.</p></div>
+      <div class="card scroll-reveal"><div class="card-icon">🍛</div><h3>Sacred Mahaprasad</h3><p>The temple kitchen, one of the world's largest, prepares prasad for up to 100,000 pilgrims daily. Cooked in 752 earthen pots, the Mahaprasad is considered the direct grace of Lord Jagannath himself.</p></div>
+      <div class="card scroll-reveal"><div class="card-icon">🌊</div><h3>Divine Mysteries</h3><p>The temple defies physics — no shadow of the main shikhara falls on the ground at any time of day. The sea breeze mysteriously reverses direction near the temple at evening, as if bowing to the Lord.</p></div>
+    </div>
+  </div>
+  <section class="section section-dark">
+    <div class="section-header"><span class="section-eyebrow">Plan Your Visit</span><h2 class="section-title">Visitor Information</h2><div class="divider"></div></div>
+    <div class="card-grid card-grid-3" style="max-width:900px">
+      <div class="card"><div class="card-icon">📍</div><h3>Location</h3><p>Puri, Odisha 752001, India. 60 km from Bhubaneswar Airport. Well-connected by rail and road from all major cities.</p></div>
+      <div class="card"><div class="card-icon">🚌</div><h3>How to Reach</h3><p>Flights to Bhubaneswar (BBI), then bus or train to Puri (60 km). Direct trains from Delhi, Kolkata, Chennai and Bengaluru to Puri Junction.</p></div>
+      <div class="card"><div class="card-icon">ℹ️</div><h3>Entry Rules</h3><p>Only Hindus allowed inside the main temple. Non-Hindu visitors may view from the Raghunandan Library viewing platform opposite the main gate.</p></div>
+    </div>
+  </section>
+  <footer>
+    <div style="font-size:2rem;margin-bottom:.75rem">🪷</div>
+    <div class="footer-brand">Divine Darshan</div>
+    <div class="footer-links"><a onclick="nav('home')">Home</a><a onclick="nav('gallery')">Gallery</a><a onclick="requireLogin('booking')">Book Slot</a><a onclick="nav('contact')">Contact</a></div>
+    <div class="footer-copy">© 2025 Divine Darshan | Puri, Odisha</div>
+  </footer>
+</div>
+
+<!-- ═══ GALLERY ═══ -->
+<div id="page-gallery" class="page">
+  <div style="background:linear-gradient(rgba(26,18,8,0.65),rgba(26,18,8,0.92)),url('https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Puri_Temple_Aerial.jpg/1280px-Puri_Temple_Aerial.jpg') center/cover no-repeat;padding:8rem 2rem 4rem;text-align:center">
+    <span class="section-eyebrow">Divine Glimpses</span>
+    <h1 style="font-family:'Cinzel Decorative',serif;font-size:clamp(2rem,5vw,3rem);color:var(--gold-pale);margin-top:.5rem">Sacred Gallery</h1>
+    <p style="color:rgba(253,248,240,0.8);font-style:italic;margin-top:.75rem">Divine glimpses of Lord Krishna, Jagannath Temple & sacred festivals</p>
+  </div>
+
+  <div class="section section-dark">
+    <div class="gallery-filters">
+      <button class="gallery-filter-btn active" onclick="filterGallery('all',this)">All</button>
+      <button class="gallery-filter-btn" onclick="filterGallery('krishna',this)">🦚 Lord Krishna</button>
+      <button class="gallery-filter-btn" onclick="filterGallery('temple',this)">🏛️ Temple</button>
+      <button class="gallery-filter-btn" onclick="filterGallery('festival',this)">🎪 Festivals</button>
+    </div>
+    <div class="gallery-grid" id="gallery-grid"></div>
+  </div>
+
+  <footer>
+    <div style="font-size:2rem;margin-bottom:.75rem">🪷</div>
+    <div class="footer-brand">Divine Darshan</div>
+    <div class="footer-links"><a onclick="nav('home')">Home</a><a onclick="nav('about')">About</a><a onclick="nav('contact')">Contact</a></div>
+    <div class="footer-copy">© 2025 Divine Darshan | All gallery images are property of their respective owners.</div>
+  </footer>
+</div>
+
+<!-- ═══ CONTACT ═══ -->
+<div id="page-contact" class="page">
+  <div class="contact-hero">
+    <span class="section-eyebrow">Get in Touch</span>
+    <h1>Contact Us</h1>
+    <p style="color:rgba(253,248,240,0.85);max-width:500px;margin:.75rem auto;font-style:italic">We're here to assist pilgrims with bookings, queries, and spiritual guidance</p>
+  </div>
+  <div class="section section-dark">
+    <div style="max-width:950px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2rem;align-items:start">
+      <div>
+        <h3 style="font-family:'Cinzel',serif;color:var(--gold-pale);margin-bottom:1.5rem;font-size:1.1rem">Temple Information</h3>
+        <div class="card" style="margin-bottom:1rem"><div class="card-icon" style="font-size:1.2rem;margin-bottom:.5rem">📍</div><h3>Address</h3><p>Shree Jagannath Temple, Puri, Odisha 752001, India</p></div>
+        <div class="card" style="margin-bottom:1rem"><div class="card-icon" style="font-size:1.2rem;margin-bottom:.5rem">📞</div><h3>Phone</h3><p>+91 6752 231 234 (Temple Office)<br>+91 6752 231 567 (Booking Helpdesk)</p></div>
+        <div class="card" style="margin-bottom:1rem"><div class="card-icon" style="font-size:1.2rem;margin-bottom:.5rem">📧</div><h3>Email</h3><p>darshan@jagannath.org<br>support@divinedarshan.in</p></div>
+        <div class="card"><div class="card-icon" style="font-size:1.2rem;margin-bottom:.5rem">🕐</div><h3>Office Hours</h3><p>Mon – Sat: 8:00 AM – 8:00 PM<br>Sunday: 9:00 AM – 6:00 PM</p></div>
+      </div>
+      <div class="form-card" style="margin:0">
+        <h2 style="font-size:1.3rem;margin-bottom:.25rem">Send Message</h2>
+        <p class="sub" style="margin-bottom:1.5rem">We respond within 24 hours</p>
+        <div id="contact-alert"></div>
+        <div class="form-row">
+          <div class="form-group"><label>Name</label><input type="text" id="c-name" placeholder="Your name"></div>
+          <div class="form-group"><label>Email</label><input type="email" id="c-email" placeholder="your@email.com"></div>
+        </div>
+        <div class="form-group"><label>Phone (Optional)</label><input type="tel" id="c-phone" placeholder="+91 ..."></div>
+        <div class="form-group"><label>Subject</label><select id="c-subject"><option>Booking Assistance</option><option>Temple Information</option><option>Feedback / Suggestion</option><option>Technical Support</option><option>VIP Darshan Enquiry</option><option>Complaint</option><option>Other</option></select></div>
+        <div class="form-group"><label>Rating (Optional)</label><select id="c-rating"><option value="">-- No rating --</option><option value="5">⭐⭐⭐⭐⭐ Excellent</option><option value="4">⭐⭐⭐⭐ Good</option><option value="3">⭐⭐⭐ Average</option><option value="2">⭐⭐ Poor</option><option value="1">⭐ Very Poor</option></select></div>
+        <div class="form-group"><label>Message</label><textarea id="c-msg" rows="5" placeholder="Tell us your query, feedback, or suggestion..."></textarea></div>
+        <button class="btn btn-gold" style="width:100%;border-radius:8px;justify-content:center" onclick="sendContact()">Send Message →</button>
+      </div>
+    </div>
+  </div>
+  <footer>
+    <div style="font-size:2rem;margin-bottom:.75rem">🪷</div>
+    <div class="footer-brand">Divine Darshan</div>
+    <div class="footer-links"><a onclick="nav('home')">Home</a><a onclick="nav('about')">About</a><a onclick="requireLogin('booking')">Book</a><a onclick="nav('gallery')">Gallery</a></div>
+    <div class="footer-copy">© 2025 Divine Darshan | Puri, Odisha</div>
+  </footer>
+</div>
+
+<!-- ═══ ADMIN ═══ -->
+<div id="page-admin" class="page">
+  <div class="admin-layout">
+    <div class="admin-sidebar">
+      <div class="brand"><span>⚙ ADMIN PANEL</span></div>
+      <div class="admin-nav-item active" onclick="showAdminTab('overview',this)"><span class="icon">📊</span> Dashboard</div>
+      <div class="admin-nav-item" onclick="showAdminTab('bookings',this)"><span class="icon">📋</span> All Bookings</div>
+      <div class="admin-nav-item" onclick="showAdminTab('temples',this)"><span class="icon">🏛️</span> Manage Temples</div>
+      <div class="admin-nav-item" onclick="showAdminTab('slots',this)"><span class="icon">🕐</span> Manage Slots</div>
+      <div class="admin-nav-item" onclick="showAdminTab('users',this)"><span class="icon">👥</span> Users</div>
+      <div class="admin-nav-item" onclick="showAdminTab('feedback',this)" id="admin-feedback-nav"><span class="icon">💬</span> Feedback <span id="feedback-badge-count" class="badge-count">0</span></div>
+      <div class="admin-nav-item" onclick="showAdminTab('reports',this)"><span class="icon">📈</span> Reports</div>
+      <div class="admin-nav-item" style="margin-top:2rem;border-top:1px solid var(--border);padding-top:1rem" onclick="nav('home')"><span class="icon">🏠</span> Back to Site</div>
+    </div>
+    <div class="admin-content">
+      <div id="admin-overview" class="admin-tab">
+        <h2 style="font-family:'Cinzel Decorative',serif;color:var(--gold-pale);margin-bottom:.25rem">Admin Dashboard</h2>
+        <p style="color:var(--text-muted);margin-bottom:2rem;font-size:0.9rem" id="admin-last-updated">Real-time overview</p>
+        <div class="admin-stats">
+          <div class="stat-card"><div class="s-label">Total Bookings</div><div class="s-value" id="a-total">2,847</div><div class="s-change">↑ 12% this week</div></div>
+          <div class="stat-card"><div class="s-label">Today's Visitors</div><div class="s-value" id="a-today">1,240</div><div class="s-change">↑ 8% vs yesterday</div></div>
+          <div class="stat-card"><div class="s-label">Revenue</div><div class="s-value" id="a-revenue">₹4.2L</div><div class="s-change">↑ 18% this month</div></div>
+          <div class="stat-card"><div class="s-label">Registered Users</div><div class="s-value" id="a-users">18,432</div><div class="s-change">↑ 234 new today</div></div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:.5rem">
+          <div style="background:rgba(45,31,8,0.5);border:1px solid var(--border);border-radius:12px;padding:1.5rem"><h3 style="font-family:'Cinzel',serif;color:var(--gold);font-size:0.8rem;letter-spacing:1px;margin-bottom:1.25rem">SLOT OCCUPANCY TODAY</h3><div id="slot-occupancy"></div></div>
+          <div style="background:rgba(45,31,8,0.5);border:1px solid var(--border);border-radius:12px;padding:1.5rem"><h3 style="font-family:'Cinzel',serif;color:var(--gold);font-size:0.8rem;letter-spacing:1px;margin-bottom:1.25rem">RECENT ACTIVITY</h3><div id="recent-activity"></div></div>
+        </div>
+      </div>
+      <div id="admin-bookings" class="admin-tab" style="display:none">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:2rem;flex-wrap:wrap;gap:1rem">
+          <h2 style="font-family:'Cinzel Decorative',serif;color:var(--gold-pale)">All Bookings</h2>
+          <input type="text" id="admin-search" placeholder="Search by ID, name..." style="background:rgba(26,18,8,0.8);border:1px solid var(--border);border-radius:8px;color:var(--ivory);padding:8px 14px;font-family:'Crimson Pro',serif;font-size:0.9rem;outline:none;width:220px" oninput="filterAdminBookings()">
+        </div>
+        <div class="booking-table"><table><thead><tr><th>ID</th><th>Devotee</th><th>Temple</th><th>Date</th><th>Slot</th><th>Type</th><th>Amount</th><th>Status</th><th>Action</th></tr></thead><tbody id="admin-bookings-tbody"></tbody></table></div>
+      </div>
+      <div id="admin-temples" class="admin-tab" style="display:none">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:2rem;flex-wrap:wrap;gap:1rem">
+          <h2 style="font-family:'Cinzel Decorative',serif;color:var(--gold-pale)">Manage Temples</h2>
+          <button class="btn btn-gold btn-sm" onclick="showToast('🏛️','Temple Added','New temple form would open here in production.')">+ Add Temple</button>
+        </div>
+        <div class="card-grid card-grid-3" id="admin-temples-grid"></div>
+      </div>
+      <div id="admin-slots" class="admin-tab" style="display:none">
+        <h2 style="font-family:'Cinzel Decorative',serif;color:var(--gold-pale);margin-bottom:2rem">Manage Slots</h2>
+        <div class="form-card" style="max-width:520px">
+          <h3 style="font-family:'Cinzel',serif;color:var(--gold-pale);margin-bottom:1rem;font-size:1rem">Configure Slot Capacity</h3>
+          <div class="form-group"><label>Temple</label><select id="slot-config-temple"><option>Jagannath Temple, Puri</option><option>Lingaraj Temple, Bhubaneswar</option><option>Sun Temple, Konark</option></select></div>
+          <div class="form-group"><label>Date</label><input type="date" id="slot-config-date"></div>
+          <div class="form-row"><div class="form-group"><label>Start Time</label><input type="time" value="06:00"></div><div class="form-group"><label>End Time</label><input type="time" value="21:00"></div></div>
+          <div class="form-row"><div class="form-group"><label>Normal Capacity</label><input type="number" value="200"></div><div class="form-group"><label>VIP Capacity</label><input type="number" value="20"></div></div>
+          <div class="form-group"><label>Slot Duration</label><select><option>1 Hour</option><option>30 Minutes</option><option>2 Hours</option></select></div>
+          <button class="btn btn-gold" style="width:100%;border-radius:8px;justify-content:center" onclick="showToast('✅','Slot Configured','Slot capacity saved successfully!')">Save Configuration</button>
+        </div>
+        <div style="margin-top:2rem"><h3 style="font-family:'Cinzel',serif;color:var(--gold-pale);font-size:0.9rem;margin-bottom:1rem">CURRENT SLOT AVAILABILITY (Live)</h3><div id="admin-slot-live"></div></div>
+      </div>
+      <div id="admin-users" class="admin-tab" style="display:none">
+        <h2 style="font-family:'Cinzel Decorative',serif;color:var(--gold-pale);margin-bottom:2rem">Registered Users</h2>
+        <div class="booking-table"><table><thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Bookings</th><th>Joined</th><th>Role</th><th>Status</th></tr></thead><tbody id="admin-users-tbody"></tbody></table></div>
+      </div>
+      <div id="admin-feedback" class="admin-tab" style="display:none">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:2rem;flex-wrap:wrap;gap:1rem">
+          <div><h2 style="font-family:'Cinzel Decorative',serif;color:var(--gold-pale)">Contact Feedback</h2><p style="color:var(--text-muted);font-size:0.85rem;margin-top:4px">Messages sent via Contact page</p></div>
+          <div class="tabs"><button class="tab active" onclick="filterFeedback('all',this)">All</button><button class="tab" onclick="filterFeedback('new',this)">New</button><button class="tab" onclick="filterFeedback('read',this)">Read</button></div>
+        </div>
+        <div id="feedback-list"></div>
+      </div>
+      <div id="admin-reports" class="admin-tab" style="display:none">
+        <h2 style="font-family:'Cinzel Decorative',serif;color:var(--gold-pale);margin-bottom:2rem">Reports & Analytics</h2>
+        <div class="admin-stats">
+          <div class="stat-card"><div class="s-label">Monthly Revenue</div><div class="s-value">₹4.2L</div></div>
+          <div class="stat-card"><div class="s-label">VIP Bookings</div><div class="s-value">342</div></div>
+          <div class="stat-card"><div class="s-label">Cancellation Rate</div><div class="s-value">3.2%</div></div>
+          <div class="stat-card"><div class="s-label">Avg Rating</div><div class="s-value">4.8 ★</div></div>
+        </div>
+        <div style="background:rgba(45,31,8,0.5);border:1px solid var(--border);border-radius:12px;padding:2rem;margin-top:1.5rem">
+          <h3 style="font-family:'Cinzel',serif;color:var(--gold);font-size:0.8rem;letter-spacing:1px;margin-bottom:1.5rem">MONTHLY BOOKING TREND — 2025</h3>
+          <div id="trend-chart"></div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:1.5rem">
+          <div style="background:rgba(45,31,8,0.5);border:1px solid var(--border);border-radius:12px;padding:1.5rem"><h3 style="font-family:'Cinzel',serif;color:var(--gold);font-size:0.8rem;letter-spacing:1px;margin-bottom:1.25rem">DARSHAN TYPE BREAKDOWN</h3><div id="type-chart"></div></div>
+          <div style="background:rgba(45,31,8,0.5);border:1px solid var(--border);border-radius:12px;padding:1.5rem"><h3 style="font-family:'Cinzel',serif;color:var(--gold);font-size:0.8rem;letter-spacing:1px;margin-bottom:1.25rem">TOP SOURCE STATES</h3><div id="states-chart"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- RESCHEDULE MODAL -->
+<div id="reschedule-modal" style="display:none" class="modal-overlay">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('reschedule-modal')">✕</button>
+    <div style="font-size:2rem;margin-bottom:1rem">🔄</div>
+    <h3 style="font-family:'Cinzel',serif;color:var(--gold-pale);margin-bottom:1.5rem">Reschedule Booking</h3>
+    <div class="form-group"><label>New Date</label><input type="date" id="reschedule-date"></div>
+    <div class="form-group"><label>New Time Slot</label><select id="reschedule-slot"><option>06:00 AM – 07:00 AM</option><option>07:00 AM – 08:00 AM</option><option>09:00 AM – 10:00 AM</option><option>11:00 AM – 12:00 PM</option><option>02:00 PM – 03:00 PM</option><option>04:00 PM – 05:00 PM</option><option>07:00 PM – 08:00 PM</option></select></div>
+    <div style="font-size:0.82rem;color:var(--text-muted);margin-bottom:1.25rem;padding:10px;background:rgba(201,146,42,0.08);border-radius:6px">ℹ️ Free rescheduling available up to 24 hours before the original booking date.</div>
+    <button class="btn btn-gold" style="width:100%;border-radius:8px;justify-content:center" onclick="confirmReschedule()">Confirm Reschedule</button>
+  </div>
+</div>
+
+<!-- CANCEL MODAL -->
+<div id="cancel-modal" style="display:none" class="modal-overlay">
+  <div class="modal" style="text-align:center">
+    <button class="modal-close" onclick="closeModal('cancel-modal')">✕</button>
+    <div style="font-size:2.5rem;margin-bottom:1rem">⚠️</div>
+    <h3 style="font-family:'Cinzel',serif;color:var(--gold-pale);margin-bottom:.75rem">Cancel Booking?</h3>
+    <p style="color:var(--text-muted);margin-bottom:1.5rem;font-size:0.9rem;line-height:1.6">Cancellations made <strong style="color:var(--ivory-dark)">24+ hours before</strong> receive a full refund.<br>Within 24 hours: <strong style="color:var(--ivory-dark)">50% refund</strong> is issued.</p>
+    <div style="display:flex;gap:1rem;justify-content:center">
+      <button class="btn btn-outline btn-sm" onclick="closeModal('cancel-modal')">Keep Booking</button>
+      <button class="btn-danger" onclick="confirmCancel()">Cancel Booking</button>
+    </div>
+  </div>
+</div>
+
+<!-- PAYMENT OVERLAY -->
+<div id="pay-overlay" style="position:fixed;inset:0;background:rgba(0,0,0,0.88);z-index:600;flex-direction:column;align-items:center;justify-content:center;gap:1.5rem;display:none;">
+  <div id="pay-overlay-inner" style="display:flex;flex-direction:column;align-items:center;gap:1.5rem;">
+    <div style="font-size:3rem;animation:spin 2s linear infinite">🪷</div>
+    <div style="font-family:'Cinzel Decorative',serif;font-size:1.2rem;color:var(--gold-pale)">Processing Payment</div>
+    <div style="font-size:0.9rem;color:var(--text-muted);font-style:italic" id="pay-overlay-msg">Connecting to payment gateway...</div>
+    <div style="width:240px;height:5px;background:rgba(255,255,255,0.1);border-radius:50px;overflow:hidden">
+      <div id="pay-progress" style="height:100%;background:linear-gradient(90deg,var(--gold),var(--saffron));border-radius:50px;width:0%;transition:width .4s ease"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ════════════════════════════════════════
+// DATABASE
+// ════════════════════════════════════════
+const DB = {
+  users:[
+    {id:1,name:'Admin User',email:'admin@temple.com',phone:'+91 98765 00001',password:'admin123',role:'admin',joined:'2024-01-01'},
+    {id:2,name:'Rama Krishnan',email:'user@temple.com',phone:'+91 98765 43210',password:'user123',role:'user',joined:'2024-06-15'},
+    {id:3,name:'Priya Sharma',email:'priya@example.com',phone:'+91 91234 56789',password:'priya123',role:'user',joined:'2024-08-20'}
+  ],
+  bookings:[
+    {id:'DD-2024-0012',userId:2,devotee:'Rama Krishnan',temple:'Shree Jagannath Temple, Puri',date:'2025-05-15',slot:'09:00 AM – 10:00 AM',type:'VIP',devotees:2,amount:1000,status:'confirmed',booked:'2025-04-20',donated:51},
+    {id:'DD-2024-0031',userId:2,devotee:'Rama Krishnan',temple:'Lingaraj Temple, Bhubaneswar',date:'2025-04-10',slot:'07:00 AM – 08:00 AM',type:'Normal',devotees:4,amount:0,status:'confirmed',booked:'2025-03-25',donated:0},
+    {id:'DD-2024-0045',userId:2,devotee:'Rama Krishnan',temple:'Shree Jagannath Temple, Puri',date:'2025-03-05',slot:'11:00 AM – 12:00 PM',type:'Special Puja',devotees:1,amount:1500,status:'confirmed',booked:'2025-02-15',donated:51},
+    {id:'DD-2024-0051',userId:2,devotee:'Rama Krishnan',temple:'Sun Temple, Konark',date:'2025-02-14',slot:'02:00 PM – 03:00 PM',type:'Normal',devotees:2,amount:0,status:'cancelled',booked:'2025-01-30',donated:0}
+  ],
+  temples:[
+    {name:'Shree Jagannath Temple, Puri',desc:'12th century Kalinga architecture. Home of Lord Jagannath, Balabhadra & Subhadra.',capacity:200,vip:20,active:true},
+    {name:'Lingaraj Temple, Bhubaneswar',desc:'11th century Shaiva temple. One of the finest Kalinga temples in Odisha.',capacity:150,vip:15,active:true},
+    {name:'Sun Temple, Konark',desc:'UNESCO World Heritage Site. 13th century chariot-shaped temple to Surya Deva.',capacity:100,vip:10,active:true},
+    {name:'Kalijai Temple, Chilika',desc:'Island goddess temple on Chilika Lake. Accessible by boat from Satapada.',capacity:80,vip:8,active:true}
+  ],
+  feedbacks:[
+    {id:'F001',name:'Priya Sharma',email:'priya@example.com',phone:'+91 91234 56789',subject:'Feedback / Suggestion',rating:5,msg:'The booking system is wonderful! Please also add multilingual support for Telugu and Kannada speaking devotees.',time:'2025-04-27 09:14',read:false},
+    {id:'F002',name:'Rajan Nair',email:'rajan@example.com',phone:'+91 98765 11111',subject:'VIP Darshan Enquiry',rating:4,msg:'Is VIP darshan available on festival days like Rath Yatra? I want to book for July 6th.',time:'2025-04-26 16:45',read:true},
+    {id:'F003',name:'Anand Kumar',email:'anand@example.com',phone:'+91 77777 22222',subject:'Complaint',rating:2,msg:'I did not receive the QR code on my email after booking. Please look into the email delivery system.',time:'2025-04-25 11:30',read:false}
+  ]
+};
+
+const slotState = {
+  '06:00 AM – 07:00 AM':{avail:180,max:200},
+  '07:00 AM – 08:00 AM':{avail:50,max:200},
+  '08:00 AM – 09:00 AM':{avail:0,max:200},
+  '09:00 AM – 10:00 AM':{avail:142,max:200},
+  '10:00 AM – 11:00 AM':{avail:98,max:200},
+  '11:00 AM – 12:00 PM':{avail:0,max:200},
+  '02:00 PM – 03:00 PM':{avail:176,max:200},
+  '03:00 PM – 04:00 PM':{avail:55,max:200},
+  '04:00 PM – 05:00 PM':{avail:190,max:200},
+  '05:00 PM – 06:00 PM':{avail:120,max:200},
+  '07:00 PM – 08:00 PM':{avail:88,max:200},
+  '08:00 PM – 09:00 PM':{avail:200,max:200}
+};
+
+// Gallery data with Krishna images
+const galleryItems = [
+  // Lord Krishna
+  {src:"https://i0.wp.com/bhagavadgitamalayalam.com/wp-content/uploads/2023/05/Why-did-Krishna-tell-the-Bhagavad-Gita-to-Arjuna-Only.jpg?resize=840%2C478&ssl=1",caption:'🦚 Krishna & Arjuna at Kurukshetra — Bhagavad Gita',category:'krishna',fallback:'https://images.unsplash.com/photo-1609743522653-52354461eb27?w=600&q=75'},
+  {src:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSqLKA25DTjvml408k5PtHnEnBLsEcXsNQ72g&s" ,alt:"Krishna",caption:'🧈 Bal Krishna — The Divine Butter Thief',category:'krishna',fallback:'https://images.unsplash.com/photo-1582510003544-4d00b7f74220?w=600&q=75'},
+  {src:"https://thumbs.dreamstime.com/b/beautiful-stained-glass-style-image-depicting-divine-couple-radha-krishna-showcasing-their-eternal-love-devotion-381634821.jpg" ,caption:'💛 Radha Krishna — Divine Love Eternal',category:'krishna',fallback:'https://images.unsplash.com/photo-1561361058-c24cecae35ca?w=600&q=75'},
+  {src:"https://iskcontirupati.info/wp-content/uploads/2021/02/gauseva3.jpg",caption:'🐄 Govinda — Protector of Cows & Nature',category:'krishna',fallback:'https://images.unsplash.com/photo-1609743522653-52354461eb27?w=600&q=75'},
+  {src:"https://donations.iskconsouthbengaluru.com/wp-content/uploads/sites/6/2022/02/janam.jpeg",caption:'🪔 Janmashtami — Birth of Lord Krishna',category:'krishna',fallback:'https://images.unsplash.com/photo-1598091383021-15ddea10925d?w=600&q=75'},
+  {src:"https://thumbs.dreamstime.com/b/enchanting-illustration-depicts-lord-krishna-radha-dancing-gracefully-under-full-moon-mystical-forest-his-blue-396664350.jpg",caption:'🎶 Ras Lila — The Divine Dance of Krishna',category:'krishna',fallback:'https://images.unsplash.com/photo-1582510003544-4d00b7f74220?w=600&q=75'},
+  // Temple
+  {src:"https://upload.wikimedia.org/wikipedia/commons/5/5b/Jagannath_Temple_View%2CPuri.jpg",caption:'🏛️ Aerial View — Jagannath Temple Complex, Puri',category:'temple',fallback:'https://images.unsplash.com/photo-1582510003544-4d00b7f74220?w=600&q=75'},
+  {src:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRQIjNGM8GMe1BMcl5JZV-pk8K73T0kGzhMwg&s",caption:'🔱 The 65-Metre Shikhara — Sacred Nilachakra at Top',category:'temple',fallback:'https://images.unsplash.com/photo-1561361058-c24cecae35ca?w=600&q=75'},
+  {src:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS7J76dB9bKQv6UlNt0VK1TG_-h9wVdPyzuaw&s",caption:'🌅 Golden Hour — Temple at Sunrise',category:'temple',fallback:'https://images.unsplash.com/photo-1609743522653-52354461eb27?w=600&q=75'},
+  {src:"https://www.shutterstock.com/image-photo/closeup-iconic-stonecarved-chariot-wheel-260nw-2729710211.jpg",caption:'✨ Intricate Stone Carvings — Kalinga Art',category:'temple',fallback:'https://images.unsplash.com/photo-1609743522653-52354461eb27?w=600&q=75'},
+  {src:"https://universeheaven.org/wp-content/uploads/2025/09/patitapabana-alati.jpg",caption:'🪷 Divine Devotion — Evening Arati Ceremony',category:'temple',fallback:'https://images.unsplash.com/photo-1582510003544-4d00b7f74220?w=600&q=75'},
+  // Festivals
+  {src:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRNFSRxGhPLZ1vnU0iw72GrnUQioanSdbMvxQ&s",caption:'🎪 Rath Yatra — The Grand Chariot Festival',category:'festival',fallback:'https://images.unsplash.com/photo-1612358405028-a85d51259c0f?w=600&q=75'},
+  {src:"https://live.staticflickr.com/65535/48282852881_d7bee5f800_b.jpg",caption:'🛕 The Sacred Chariot of Lord Jagannath',category:'festival',fallback:'https://images.unsplash.com/photo-1598091383021-15ddea10925d?w=600&q=75'},
+  {src:"https://www.pilgrimagetour.in/blog/wp-content/uploads/2023/10/Jagannath-Temple-Timings-and-Rituals.jpg",caption:'🌺 Sacred Festival Celebrations at the Temple',category:'festival',fallback:'https://images.unsplash.com/photo-1612358405028-a85d51259c0f?w=600&q=75'},
+  {src:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTrSecZKec1kTdRK1D5HJfMLlEeoXhD0Ej4eA&s",caption:'🪔 Diya Festival — Lamps of Devotion',category:'festival',fallback:'https://images.unsplash.com/photo-1598091383021-15ddea10925d?w=600&q=75'}
+];
+
+let currentUser=null, selectedSlot='', bookingData={}, cancelBID=null, rescheduleBID=null, allAdminBookings=[];
+let lightboxIndex=0, currentGalleryItems=[];
+
+// ════════════════════════════════════════
+// NAVIGATION
+// ════════════════════════════════════════
+function nav(page){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+page).classList.add('active');
+  document.querySelectorAll('.nav-links a').forEach(a=>a.classList.remove('active'));
+  const el=document.getElementById('nav-'+page);
+  if(el)el.classList.add('active');
+  window.scrollTo(0,0);
+  document.getElementById('nav-links').classList.remove('open');
+  if(page==='dashboard')loadDashboard();
+  if(page==='admin'){loadAdmin();updateFeedbackBadge();}
+  if(page==='booking')initBookingPage();
+  if(page==='gallery')renderGallery('all');
+}
+function showPage(p){nav(p);}
+function requireLogin(page){
+  if(!currentUser){showToast('🔐','Login Required','Please login first to access this feature.');nav('login');return;}
+  nav(page);
+}
+function toggleNav(){document.getElementById('nav-links').classList.toggle('open');}
+
+// ════════════════════════════════════════
+// AUTH
+// ════════════════════════════════════════
+function doLogin(){
+  const email=document.getElementById('login-email').value.trim();
+  const pass=document.getElementById('login-pass').value;
+  const user=DB.users.find(u=>u.email===email&&u.password===pass);
+  if(!user){showAlert('login-alert','Invalid email or password. Check demo credentials below.','error');return;}
+  currentUser=user;
+  updateAuthUI();
+  showToast('🙏','Welcome Back','Jai Jagannath! Logged in as '+user.name);
+  nav('home');
+}
+function doRegister(){
+  const fname=document.getElementById('reg-fname').value.trim();
+  const lname=document.getElementById('reg-lname').value.trim();
+  const email=document.getElementById('reg-email').value.trim();
+  const phone=document.getElementById('reg-phone').value.trim();
+  const pass=document.getElementById('reg-pass').value;
+  const cpass=document.getElementById('reg-cpass').value;
+  if(!fname||!email||!pass){showAlert('reg-alert','Please fill all required fields.','error');return;}
+  if(pass.length<6){showAlert('reg-alert','Password must be at least 6 characters.','error');return;}
+  if(pass!==cpass){showAlert('reg-alert','Passwords do not match.','error');return;}
+  if(DB.users.find(u=>u.email===email)){showAlert('reg-alert','Email already registered. Please login.','error');return;}
+  const nu={id:DB.users.length+1,name:fname+' '+lname,email,phone,password:pass,role:'user',joined:new Date().toISOString().split('T')[0]};
+  DB.users.push(nu);
+  currentUser=nu;
+  updateAuthUI();
+  showToast('✅','Account Created','Welcome to Divine Darshan, '+fname+'! Jai Jagannath!');
+  nav('home');
+}
+function logout(){currentUser=null;updateAuthUI();showToast('🙏','Logged Out','See you again! Jai Jagannath!');nav('home');}
+function updateAuthUI(){
+  document.getElementById('nav-auth-btn').style.display=currentUser?'none':'';
+  document.getElementById('nav-user-btn').style.display=currentUser?'':'none';
+  const nameEl=document.getElementById('nav-user-name');
+  if(nameEl&&currentUser)nameEl.textContent='🙏 '+currentUser.name.split(' ')[0];
+}
+
+// ════════════════════════════════════════
+// GALLERY
+// ════════════════════════════════════════
+function renderGallery(category){
+  currentGalleryItems=category==='all'?galleryItems:galleryItems.filter(i=>i.category===category);
+  const grid=document.getElementById('gallery-grid');
+  grid.innerHTML=currentGalleryItems.map((item,idx)=>`
+    <div class="gallery-item" onclick="openLightbox(${idx})">
+      <img src="${item.src}" alt="${item.caption}" loading="lazy"
+        onerror="this.src='${item.fallback}'">
+      <div class="gallery-caption">${item.caption}</div>
+    </div>`).join('');
+}
+function filterGallery(cat,btn){
+  document.querySelectorAll('.gallery-filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderGallery(cat);
+}
+
+// Lightbox
+function openLightbox(idx){
+  lightboxIndex=idx;
+  const item=currentGalleryItems[idx];
+  const lb=document.getElementById('lightbox');
+  const img=document.getElementById('lightbox-img');
+  img.src=item.src;
+  img.onerror=()=>img.src=item.fallback;
+  document.getElementById('lightbox-caption').textContent=item.caption;
+  lb.classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeLightbox(e){if(e.target===document.getElementById('lightbox'))closeLightboxDirect();}
+function closeLightboxDirect(){
+  document.getElementById('lightbox').classList.remove('open');
+  document.body.style.overflow='';
+}
+function lightboxNav(dir){
+  lightboxIndex=(lightboxIndex+dir+currentGalleryItems.length)%currentGalleryItems.length;
+  openLightbox(lightboxIndex);
+}
+document.addEventListener('keydown',e=>{
+  if(!document.getElementById('lightbox').classList.contains('open'))return;
+  if(e.key==='ArrowRight')lightboxNav(1);
+  if(e.key==='ArrowLeft')lightboxNav(-1);
+  if(e.key==='Escape')closeLightboxDirect();
+});
+
+// ════════════════════════════════════════
+// BOOKING
+// ════════════════════════════════════════
+const templeInfo={
+  jagannath:{desc:'🏛️ Shree Jagannath Temple, Puri — One of the four sacred Char Dhams. Home of Lord Jagannath, Balabhadra & Subhadra. Darshan: 6 AM – 9 PM. Only Hindus permitted inside.',pricing:'Normal: Free | VIP: ₹500/person | Special Puja: ₹1,500/person'},
+  lingaraj:{desc:'⚡ Lingaraj Temple, Bhubaneswar — 11th century masterpiece dedicated to Lord Shiva. Darshan: 6 AM – 8 PM.',pricing:'Normal: Free | VIP: ₹500/person | Special Puja: ₹1,500/person'},
+  konark:{desc:'☀️ Sun Temple, Konark — UNESCO World Heritage Site. 13th century stone chariot temple. Visit: 6 AM – 6 PM. Open to all visitors.',pricing:'Normal: Free | VIP: ₹500/person | Special Puja: ₹1,500/person'},
+  kalijai:{desc:'🌊 Kalijai Temple — Island goddess temple on Chilika Lake. Boat required from Satapada.',pricing:'Normal: Free | VIP: ₹400/person | Special Puja: ₹1,200/person'}
+};
+const pricingDesc={
+  normal:'🙏 Normal Darshan — Free for all devotees. Standard queue. Great spiritual experience.',
+  vip:'⭐ VIP Darshan — ₹500 per person. Skip main queue. Closer darshan. Max 20 per slot.',
+  special:'👑 Special Puja Darshan — ₹1,500 per person. Personal puja by temple priest. Very limited slots. Includes Mahaprasad.'
+};
+
+function initBookingPage(){
+  const today=new Date().toISOString().split('T')[0];
+  document.getElementById('b-date').min=today;
+  document.getElementById('b-date').value='';
+  document.getElementById('b-temple').value='';
+  document.getElementById('temple-info').style.display='none';
+  document.getElementById('slot-section').style.display='none';
+  document.getElementById('pricing-info').style.display='none';
+  showStep(1);
+  selectedSlot='';
+}
+function updateTempleInfo(){
+  const v=document.getElementById('b-temple').value;
+  const info=document.getElementById('temple-info');
+  if(v&&templeInfo[v]){
+    document.getElementById('temple-desc').innerHTML=templeInfo[v].desc+'<br><span style="font-size:0.8rem;color:var(--text-muted);margin-top:4px;display:block">'+templeInfo[v].pricing+'</span>';
+    info.style.display='block';
+  }else info.style.display='none';
+  loadSlots();
+}
+function updatePricingInfo(){
+  const v=document.getElementById('b-type').value;
+  const el=document.getElementById('pricing-info');
+  el.textContent=pricingDesc[v]||'';
+  el.style.display='block';
+}
+function loadSlots(){
+  const date=document.getElementById('b-date').value;
+  const temple=document.getElementById('b-temple').value;
+  if(!date||!temple)return;
+  const section=document.getElementById('slot-section');
+  section.style.display='block';
+  const grid=document.getElementById('slot-grid');
+  grid.innerHTML='';
+  selectedSlot='';
+  Object.entries(slotState).forEach(([time,s])=>{
+    const btn=document.createElement('div');
+    const isFull=s.avail<=0;
+    const pct=Math.round((s.max-s.avail)/s.max*100);
+    const col=pct>80?'#E8690A':pct>50?'var(--gold)':'#6DDA9A';
+    btn.className='slot-btn '+(isFull?'full':'available');
+    btn.setAttribute('data-time',time);
+    btn.innerHTML=`<div style="font-size:0.68rem;line-height:1.3">${time.replace(' – ','<br>')}</div>
+      <div class="slot-available-count">${isFull?'FULL':s.avail+' left'}</div>
+      <div class="slot-capacity-bar"><div class="slot-capacity-fill" style="width:${pct}%;background:${isFull?'#8B1A1A':col}"></div></div>`;
+    if(!isFull)btn.onclick=()=>selectSlot(btn,time);
+    grid.appendChild(btn);
+  });
+}
+function selectSlot(btn,time){
+  document.querySelectorAll('.slot-btn').forEach(b=>b.classList.remove('selected'));
+  btn.classList.add('selected');
+  selectedSlot=time;
+}
+function goToStep2(){
+  const temple=document.getElementById('b-temple').value;
+  const date=document.getElementById('b-date').value;
+  const type=document.getElementById('b-type').value;
+  const devotees=parseInt(document.getElementById('b-devotees').value)||1;
+  if(!temple){showToast('⚠️','Select Temple','Please choose a temple first.');return;}
+  if(!date){showToast('⚠️','Select Date','Please select a date for your visit.');return;}
+  if(!selectedSlot){showToast('⚠️','Select Slot','Please choose an available time slot.');return;}
+  if(devotees<1||devotees>10){showToast('⚠️','Devotee Count','Please enter between 1 and 10 devotees.');return;}
+  const prices={normal:0,vip:500,special:1500};
+  const amount=prices[type]*devotees;
+  const tNames={jagannath:'Shree Jagannath Temple, Puri',lingaraj:'Lingaraj Temple, Bhubaneswar',konark:'Sun Temple, Konark',kalijai:'Kalijai Temple, Chilika'};
+  const tLabels={normal:'Normal Darshan',vip:'VIP Darshan',special:'Special Puja Darshan'};
+  bookingData={temple,date,type,devotees,slot:selectedSlot,amount,templeName:tNames[temple],typeLabel:tLabels[type]};
+  document.getElementById('booking-summary-text').innerHTML=
+    `<div>🏛️ <strong style="color:var(--gold-pale)">${bookingData.templeName}</strong></div>
+     <div>📅 Date: ${date}</div><div>🕐 Slot: ${selectedSlot}</div>
+     <div>👥 Devotees: ${devotees}</div><div>🎯 Type: ${bookingData.typeLabel}</div>
+     <div>💰 Total: <strong style="color:var(--gold-light)">${amount===0?'FREE':'₹'+amount.toLocaleString('en-IN')}</strong></div>`;
+  showStep(2);
+}
+function goToStep3(){
+  const name=document.getElementById('b-name').value.trim();
+  if(!name){showToast('⚠️','Name Required','Please enter the primary devotee\'s full name.');return;}
+  bookingData.name=name;
+  bookingData.phone=document.getElementById('b-phone').value.trim();
+  bookingData.idNo=document.getElementById('b-id').value.trim();
+  document.getElementById('pay-amount').textContent=bookingData.amount===0?'FREE':'₹'+bookingData.amount.toLocaleString('en-IN');
+  document.getElementById('pay-breakdown').textContent=bookingData.amount===0?'Free darshan — no charges':bookingData.typeLabel+' × '+bookingData.devotees+' devotees';
+  updatePaymentUI();
+  showStep(3);
+}
+function updatePaymentUI(){
+  const m=document.getElementById('pay-method').value;
+  const fields={
+    upi:'<div class="form-group"><label>UPI ID</label><input type="text" placeholder="yourname@upi" value="devotee@upi"></div>',
+    card:'<div class="form-row"><div class="form-group"><label>Card Number</label><input placeholder="1234 5678 9012 3456"></div><div class="form-group"><label>Expiry</label><input placeholder="MM/YY"></div></div><div class="form-row"><div class="form-group"><label>Cardholder Name</label><input placeholder="Full name on card"></div><div class="form-group"><label>CVV</label><input type="password" placeholder="***" maxlength="3"></div></div>',
+    netbanking:'<div class="form-group"><label>Select Bank</label><select><option>State Bank of India</option><option>HDFC Bank</option><option>ICICI Bank</option><option>Axis Bank</option><option>Kotak Bank</option><option>Other</option></select></div>',
+    wallet:'<div class="form-group"><label>Select Wallet</label><select><option>PhonePe</option><option>Google Pay</option><option>Paytm</option><option>Amazon Pay</option></select></div><div class="form-group"><label>Registered Mobile</label><input placeholder="+91 ..."></div>'
+  };
+  document.getElementById('payment-fields').innerHTML=fields[m]||'';
+}
+
+// ════════════════════════════════════════
+// QR GENERATOR (random, no library needed)
+// ════════════════════════════════════════
+function generateRandomQR(size){
+  const canvas=document.createElement('canvas');
+  canvas.width=size; canvas.height=size;
+  const ctx=canvas.getContext('2d');
+  const modules=21;
+  const cell=Math.floor(size/modules);
+  ctx.fillStyle='#FFFFFF'; ctx.fillRect(0,0,size,size);
+  ctx.fillStyle='#1A1208';
+  // Finder patterns
+  function drawFinder(x,y){
+    ctx.fillRect(x*cell,y*cell,7*cell,7*cell);
+    ctx.fillStyle='#FFFFFF';
+    ctx.fillRect((x+1)*cell,(y+1)*cell,5*cell,5*cell);
+    ctx.fillStyle='#1A1208';
+    ctx.fillRect((x+2)*cell,(y+2)*cell,3*cell,3*cell);
+  }
+  drawFinder(0,0); drawFinder(14,0); drawFinder(0,14);
+  // Random data modules (avoid finder zones)
+  for(let r=0;r<modules;r++){
+    for(let c=0;c<modules;c++){
+      const inTL=(r<8&&c<8), inTR=(r<8&&c>12), inBL=(r>12&&c<8);
+      if(inTL||inTR||inBL)continue;
+      if(Math.random()>0.48){
+        ctx.fillStyle='#1A1208';
+        ctx.fillRect(c*cell,r*cell,cell,cell);
+      }
+    }
+  }
+  return canvas;
+}
+
+// ════════════════════════════════════════
+// PAYMENT PROCESSING
+// ════════════════════════════════════════
+function processPayment(){
+  const overlay=document.getElementById('pay-overlay');
+  overlay.style.display='flex';
+
+  const msgs=[
+    'Connecting to Razorpay...',
+    'Verifying payment details...',
+    'Processing ₹ transaction...',
+    'Confirming with temple database...',
+    'Generating QR ticket...',
+    '✅ Confirmed!'
+  ];
+
+  const prog=document.getElementById('pay-progress');
+  const msgEl=document.getElementById('pay-overlay-msg');
+  let i=0;
+
+  const interval=setInterval(()=>{
+    if(i<msgs.length){
+      msgEl.textContent=msgs[i];
+      prog.style.width=((i+1)/msgs.length*100)+'%';
+      i++;
+
+      if(i===msgs.length){
+        clearInterval(interval);
+        // Stop spinner, show QR + confirmed
+        const inner=document.getElementById('pay-overlay-inner');
+        inner.innerHTML='';
+
+        // Confirmed icon
+        const icon=document.createElement('div');
+        icon.style.cssText='font-size:3.5rem;animation:none';
+        icon.textContent='✅';
+        inner.appendChild(icon);
+
+        // Confirmed text
+        const title=document.createElement('div');
+        title.style.cssText='font-family:Cinzel Decorative,serif;font-size:1.3rem;color:#F5DFA0;';
+        title.textContent='Payment Successful!';
+        inner.appendChild(title);
+
+        // QR Code canvas
+        const qrCanvas=generateRandomQR(148);
+        qrCanvas.style.cssText='border:4px solid #C9922A;border-radius:8px;margin:4px 0;';
+        inner.appendChild(qrCanvas);
+
+        const confirmed=document.createElement('div');
+        confirmed.style.cssText='color:#6DDA9A;font-weight:bold;font-size:1rem;font-family:Cinzel,serif;letter-spacing:1px;';
+        confirmed.textContent='🙏 Jai Jagannath! Booking Confirmed';
+        inner.appendChild(confirmed);
+
+        const bid=document.createElement('div');
+        bid.style.cssText='color:rgba(245,223,160,0.7);font-size:0.78rem;';
+        bid.textContent='Your ticket is being generated...';
+        inner.appendChild(bid);
+
+        // After 2s, transition to ticket
+        setTimeout(()=>{
+          overlay.style.display='none';
+          // Reset inner for next time
+          document.getElementById('pay-overlay-inner').innerHTML=`
+            <div style="font-size:3rem;animation:spin 2s linear infinite">🪷</div>
+            <div style="font-family:'Cinzel Decorative',serif;font-size:1.2rem;color:var(--gold-pale)">Processing Payment</div>
+            <div style="font-size:0.9rem;color:var(--text-muted);font-style:italic" id="pay-overlay-msg">Connecting...</div>
+            <div style="width:240px;height:5px;background:rgba(255,255,255,0.1);border-radius:50px;overflow:hidden">
+              <div id="pay-progress" style="height:100%;background:linear-gradient(90deg,var(--gold),var(--saffron));border-radius:50px;width:0%;transition:width .4s ease"></div>
+            </div>`;
+          completeBooking();
+        },2200);
+      }
+    }
+  },600);
+}
+
+function completeBooking(){
+  const bookingId='DD-'+new Date().getFullYear()+'-'+String(Math.floor(Math.random()*9000)+1000);
+  const donation=document.getElementById('donation-check').checked?51:0;
+  const nb={
+    id:bookingId,userId:currentUser.id,devotee:bookingData.name||currentUser.name,
+    temple:bookingData.templeName,date:bookingData.date,slot:bookingData.slot,
+    type:{normal:'Normal',vip:'VIP',special:'Special Puja'}[bookingData.type],
+    devotees:bookingData.devotees,amount:bookingData.amount,
+    status:'confirmed',booked:new Date().toISOString().split('T')[0],donated:donation
+  };
+  DB.bookings.unshift(nb);
+  if(slotState[bookingData.slot]){
+    slotState[bookingData.slot].avail=Math.max(0,slotState[bookingData.slot].avail-bookingData.devotees);
+  }
+  const el=document.getElementById('home-total-bookings');
+  if(el){const n=parseInt(el.textContent.replace(/,/g,''))+1;el.textContent=n.toLocaleString('en-IN');}
+
+  // QR code on ticket (use QRCode lib, fallback to our generator)
+  const qrEl=document.getElementById('qrcode');
+  qrEl.innerHTML='';
+  try{
+    new QRCode(qrEl,{
+      text:'DIVINE-DARSHAN|'+bookingId+'|'+bookingData.templeName+'|'+bookingData.date+'|'+bookingData.slot+'|DEVOTEES:'+bookingData.devotees+'|TYPE:'+nb.type,
+      width:148,height:148,colorDark:'#1A1208',colorLight:'#FFFFFF',
+      correctLevel:QRCode.CorrectLevel.H
+    });
+  }catch(e){
+    const fb=generateRandomQR(148);
+    qrEl.appendChild(fb);
+  }
+
+  document.getElementById('ticket-details').innerHTML=
+    `<div class="ticket-detail"><span class="ticket-label">Booking ID</span><span class="ticket-val">${bookingId}</span></div>
+     <div class="ticket-detail"><span class="ticket-label">Devotee</span><span class="ticket-val">${nb.devotee}</span></div>
+     <div class="ticket-detail"><span class="ticket-label">Temple</span><span class="ticket-val" style="font-size:0.82rem">${bookingData.templeName}</span></div>
+     <div class="ticket-detail"><span class="ticket-label">Date</span><span class="ticket-val">${bookingData.date}</span></div>
+     <div class="ticket-detail"><span class="ticket-label">Time Slot</span><span class="ticket-val">${bookingData.slot}</span></div>
+     <div class="ticket-detail"><span class="ticket-label">Devotees</span><span class="ticket-val">${bookingData.devotees}</span></div>
+     <div class="ticket-detail"><span class="ticket-label">Darshan Type</span><span class="ticket-val">${nb.type}</span></div>
+     <div class="ticket-detail"><span class="ticket-label">Amount Paid</span><span class="ticket-val" style="color:var(--gold-light)">${bookingData.amount===0?'FREE':'₹'+bookingData.amount.toLocaleString('en-IN')}</span></div>
+     ${donation>0?`<div class="ticket-detail"><span class="ticket-label">Donation</span><span class="ticket-val" style="color:#6DDA9A">₹${donation} — Prasad Certificate Issued</span></div>`:''}`;
+
+  showStep(4);
+  showToast('✅','Booking Confirmed!','Jai Jagannath! Booking ID: '+bookingId);
+}
+
+function showStep(n){
+  [1,2,3,4].forEach(i=>{const el=document.getElementById('booking-step'+i);if(el)el.style.display=i===n?'':'none';});
+}
+function downloadTicket(){showToast('⬇️','Ticket Download','In production, a PDF ticket with QR code is generated using jsPDF and emailed to you automatically.');}
+
+// ════════════════════════════════════════
+// DASHBOARD
+// ════════════════════════════════════════
+function loadDashboard(){
+  if(!currentUser)return;
+  document.getElementById('dash-welcome').textContent='Welcome back, '+currentUser.name+' 🙏';
+  const myBookings=DB.bookings.filter(b=>b.userId===currentUser.id);
+  renderDashboard(myBookings);
+}
+function renderDashboard(bks){
+  const confirmed=bks.filter(b=>b.status==='confirmed');
+  const today=new Date().toISOString().split('T')[0];
+  const upcoming=confirmed.filter(b=>b.date>=today);
+  const donated=bks.reduce((s,b)=>s+(b.donated||0),0);
+  document.getElementById('dash-total').textContent=bks.length;
+  document.getElementById('dash-upcoming').textContent=upcoming.length;
+  document.getElementById('dash-completed').textContent=confirmed.length-upcoming.length;
+  document.getElementById('dash-donated').textContent='₹'+donated;
+  renderBookingsTable(bks);
+}
+function filterBookings(status,el){
+  document.querySelectorAll('#page-dashboard .tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  const my=DB.bookings.filter(b=>b.userId===currentUser.id);
+  const filtered=status==='all'?my:my.filter(b=>b.status===status);
+  renderDashboard(filtered);
+}
+function renderBookingsTable(bookings){
+  const tbody=document.getElementById('bookings-tbody');
+  if(!bookings.length){
+    tbody.innerHTML='<tr><td colspan="8" style="text-align:center;padding:3rem;color:var(--text-muted);font-style:italic">No bookings found. <a onclick="requireLogin(\'booking\')" style="color:var(--gold);cursor:pointer;font-weight:600">Book your first darshan!</a></td></tr>';
+    return;
+  }
+  tbody.innerHTML=bookings.map(b=>`
+    <tr>
+      <td style="font-family:'Cinzel',serif;font-size:0.72rem;color:var(--gold);white-space:nowrap">${b.id}</td>
+      <td style="white-space:nowrap">${b.temple.split(',')[0]}</td>
+      <td><div>${b.date}</div><div style="color:var(--text-muted);font-size:0.78rem">${b.slot}</div></td>
+      <td><span class="pill ${b.type==='VIP'?'pill-vip':b.type==='Special Puja'?'pill-special':'pill-normal'}">${b.type}</span></td>
+      <td style="text-align:center">${b.devotees}</td>
+      <td>${b.amount===0?'<span style="color:#6DDA9A;font-weight:600">FREE</span>':'₹'+b.amount.toLocaleString('en-IN')}</td>
+      <td><span class="status-badge status-${b.status}">${b.status.toUpperCase()}</span></td>
+      <td style="white-space:nowrap">
+        ${b.status==='confirmed'?`
+          <button onclick="openReschedule('${b.id}')" style="background:none;border:none;color:var(--gold);cursor:pointer;font-size:0.72rem;font-family:'Cinzel',serif;margin-right:8px;padding:4px 0">↻ Reschedule</button>
+          <button onclick="openCancel('${b.id}')" style="background:none;border:none;color:#F08080;cursor:pointer;font-size:0.72rem;font-family:'Cinzel',serif;padding:4px 0">✕ Cancel</button>
+        `:'<span style="color:var(--text-muted);font-size:0.8rem">—</span>'}
+      </td>
+    </tr>`).join('');
+}
+function openReschedule(id){
+  rescheduleBID=id;
+  const today=new Date().toISOString().split('T')[0];
+  document.getElementById('reschedule-date').min=today;
+  document.getElementById('reschedule-modal').style.display='flex';
+}
+function confirmReschedule(){
+  const nd=document.getElementById('reschedule-date').value;
+  const ns=document.getElementById('reschedule-slot').value;
+  if(!nd){showToast('⚠️','Date Required','Please select a new date.');return;}
+  const b=DB.bookings.find(b=>b.id===rescheduleBID);
+  if(b){b.date=nd;b.slot=ns;}
+  closeModal('reschedule-modal');
+  loadDashboard();
+  showToast('✅','Booking Rescheduled','Your darshan has been rescheduled. Jai Jagannath!');
+}
+function openCancel(id){cancelBID=id;document.getElementById('cancel-modal').style.display='flex';}
+function confirmCancel(){
+  const b=DB.bookings.find(b=>b.id===cancelBID);
+  if(b){
+    b.status='cancelled';
+    if(slotState[b.slot]){slotState[b.slot].avail=Math.min(slotState[b.slot].max,slotState[b.slot].avail+b.devotees);}
+  }
+  closeModal('cancel-modal');
+  loadDashboard();
+  showToast('❌','Booking Cancelled','Refund will be processed in 5-7 business days.');
+}
+function closeModal(id){document.getElementById(id).style.display='none';}
+
+// ════════════════════════════════════════
+// ADMIN
+// ════════════════════════════════════════
+function loadAdmin(){
+  loadAdminOverview();buildAllBookings();loadAdminTemples();loadAdminUsers();
+  loadAdminFeedback('all');loadAdminSlotLive();renderTrendChart();renderTypeChart();renderStatesChart();
+}
+function showAdminTab(tab,el){
+  document.querySelectorAll('.admin-tab').forEach(t=>t.style.display='none');
+  document.querySelectorAll('.admin-nav-item').forEach(n=>n.classList.remove('active'));
+  document.getElementById('admin-'+tab).style.display='';
+  el.classList.add('active');
+  if(tab==='feedback')markFeedbackRead();
+}
+function loadAdminOverview(){
+  const now=new Date();
+  document.getElementById('admin-last-updated').textContent='Last updated: '+now.toLocaleTimeString('en-IN');
+  document.getElementById('a-total').textContent=(2847+DB.bookings.filter(b=>b.booked===new Date().toISOString().split('T')[0]).length).toLocaleString('en-IN');
+  document.getElementById('a-users').textContent=(18432+DB.users.filter(u=>u.role==='user').length-2).toLocaleString('en-IN');
+  const occ=document.getElementById('slot-occupancy');
+  const periods=[['Morning (6–10 AM)',78],['Midday (10–2 PM)',95],['Afternoon (2–6 PM)',45],['Evening (6–9 PM)',62]];
+  occ.innerHTML=periods.map(([lbl,pct])=>{
+    const col=pct>85?'var(--saffron)':pct>60?'var(--gold)':'#6DDA9A';
+    return `<div style="margin-bottom:1rem">
+      <div style="display:flex;justify-content:space-between;margin-bottom:4px"><span style="font-size:0.8rem;color:var(--ivory-dark)">${lbl}</span><span style="font-size:0.8rem;color:${col};font-weight:600">${pct}%</span></div>
+      <div class="progress-bar"><div class="progress-fill" style="width:${pct}%;background:${col}"></div></div>
+    </div>`;
+  }).join('');
+  const ra=document.getElementById('recent-activity');
+  const acts=[
+    {icon:'✅',text:'DD-2025-4521 confirmed — VIP Darshan',time:'2 min ago'},
+    {icon:'❌',text:'DD-2025-4498 cancelled — refund initiated',time:'18 min ago'},
+    {icon:'👤',text:'New user: Suresh Kumar (Karnataka)',time:'34 min ago'},
+    {icon:'💰',text:'Special Puja payment: ₹1,500 received',time:'1 hr ago'},
+    {icon:'🔄',text:'Booking rescheduled: DD-2025-4410',time:'2 hr ago'},
+    {icon:'💬',text:'New feedback from Priya Sharma',time:'3 hr ago'}
+  ];
+  ra.innerHTML=acts.map(a=>`
+    <div style="display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid rgba(201,146,42,0.1)">
+      <span style="font-size:1rem">${a.icon}</span>
+      <div style="flex:1"><div style="font-size:0.8rem;color:var(--ivory-dark)">${a.text}</div><div style="font-size:0.68rem;color:var(--text-muted);margin-top:2px">${a.time}</div></div>
+    </div>`).join('');
+}
+function buildAllBookings(){
+  const extras=genExtraBookings();
+  allAdminBookings=[...DB.bookings,...extras];
+  renderAdminBookings(allAdminBookings);
+}
+function renderAdminBookings(bks){
+  document.getElementById('admin-bookings-tbody').innerHTML=bks.map(b=>`
+    <tr>
+      <td style="font-family:'Cinzel',serif;font-size:0.68rem;color:var(--gold);white-space:nowrap">${b.id}</td>
+      <td style="white-space:nowrap">${b.devotee||'Rama Krishnan'}</td>
+      <td style="white-space:nowrap">${b.temple.split(',')[0]}</td>
+      <td style="white-space:nowrap">${b.date}</td>
+      <td style="font-size:0.8rem;white-space:nowrap">${b.slot}</td>
+      <td><span class="pill ${b.type==='VIP'?'pill-vip':b.type==='Special Puja'?'pill-special':'pill-normal'}">${b.type}</span></td>
+      <td>${b.amount===0?'FREE':'₹'+b.amount.toLocaleString('en-IN')}</td>
+      <td><span class="status-badge status-${b.status}">${b.status.toUpperCase()}</span></td>
+      <td><button onclick="adminView('${b.id}')" style="background:none;border:none;color:var(--gold);cursor:pointer;font-size:0.7rem;font-family:'Cinzel',serif;white-space:nowrap">View ↗</button></td>
+    </tr>`).join('');
+}
+function filterAdminBookings(){
+  const q=document.getElementById('admin-search').value.toLowerCase();
+  const filtered=allAdminBookings.filter(b=>b.id.toLowerCase().includes(q)||(b.devotee||'').toLowerCase().includes(q)||b.temple.toLowerCase().includes(q));
+  renderAdminBookings(filtered);
+}
+function adminView(id){showToast('📋','Booking Details','Full details for '+id+' would open in a modal in production.');}
+function genExtraBookings(){
+  const names=['Priya Sharma','Rajan Nair','Sunita Patel','Anand Kumar','Meera Devi','Suresh Iyer','Kavya Reddy','Arun Menon','Sneha Joshi','Vikram Singh'];
+  const temples=DB.temples.map(t=>t.name);
+  const slots=Object.keys(slotState);
+  const types=['Normal','VIP','Special Puja'];
+  const statuses=['confirmed','confirmed','confirmed','confirmed','pending','cancelled'];
+  return Array.from({length:15},(_,i)=>({
+    id:'DD-2025-'+String(i+200).padStart(4,'0'),
+    devotee:names[i%10],temple:temples[i%4],
+    date:`2025-0${(i%4)+2}-${String((i*3+5)%28+1).padStart(2,'0')}`,
+    slot:slots[i%slots.length],type:types[i%3],
+    amount:i%3===0?0:i%3===1?500:1500,
+    status:statuses[i%6],donated:i%3===0?51:0
+  }));
+}
+function loadAdminTemples(){
+  const grid=document.getElementById('admin-temples-grid');
+  grid.innerHTML=DB.temples.map(t=>`
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1rem">
+        <div class="card-icon" style="margin:0;font-size:1.5rem">🏛️</div>
+        <span class="status-badge ${t.active?'status-confirmed':'status-cancelled'}">${t.active?'ACTIVE':'DISABLED'}</span>
+      </div>
+      <h3>${t.name.split(',')[0]}</h3>
+      <p style="margin-bottom:.75rem">${t.desc}</p>
+      <div style="font-size:0.78rem;color:var(--text-muted);margin-bottom:.25rem">Normal: <strong style="color:var(--ivory-dark)">${t.capacity}</strong>/slot</div>
+      <div style="font-size:0.78rem;color:var(--text-muted);margin-bottom:1rem">VIP: <strong style="color:var(--ivory-dark)">${t.vip}</strong>/slot</div>
+      <div style="display:flex;gap:.5rem">
+        <button class="btn btn-outline btn-sm" style="flex:1" onclick="showToast('✏️','Edit Temple','Temple editing form would open here.')">Edit</button>
+        <button class="btn btn-sm" style="flex:1;background:rgba(180,40,40,0.2);color:#F08080;border:1px solid rgba(180,40,40,0.3);border-radius:50px;cursor:pointer;font-family:'Cinzel',serif;font-size:0.68rem" onclick="showToast('⚠️','Temple Toggle','Temple status toggled.')">Toggle</button>
+      </div>
+    </div>`).join('');
+}
+function loadAdminUsers(){
+  document.getElementById('admin-users-tbody').innerHTML=DB.users.map(u=>`
+    <tr>
+      <td>${u.name}</td><td style="color:var(--gold)">${u.email}</td><td>${u.phone||'—'}</td>
+      <td style="text-align:center">${DB.bookings.filter(b=>b.userId===u.id).length}</td>
+      <td>${u.joined}</td>
+      <td><span class="pill ${u.role==='admin'?'pill-vip':'pill-normal'}">${u.role.toUpperCase()}</span></td>
+      <td><span class="status-badge status-confirmed">ACTIVE</span></td>
+    </tr>`).join('');
+}
+function loadAdminFeedback(filter){
+  const list=document.getElementById('feedback-list');
+  let fbs=DB.feedbacks;
+  if(filter==='new')fbs=fbs.filter(f=>!f.read);
+  else if(filter==='read')fbs=fbs.filter(f=>f.read);
+  if(!fbs.length){list.innerHTML='<div style="text-align:center;padding:3rem;color:var(--text-muted);font-style:italic">No feedback messages.</div>';return;}
+  const stars=n=>n?'⭐'.repeat(parseInt(n)):'';
+  list.innerHTML=fbs.map(f=>`
+    <div class="feedback-card ${!f.read?'fb-new':''}">
+      <div class="fb-meta">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+          <span class="fb-name">${f.name}</span>
+          ${!f.read?'<span class="fb-badge">NEW</span>':''}
+          <span class="fb-subject">📋 ${f.subject}</span>
+          ${f.rating?`<span style="font-size:0.8rem;color:var(--gold-light)">${stars(f.rating)}</span>`:''}
+        </div>
+        <span class="fb-time">🕐 ${f.time}</span>
+      </div>
+      <div style="font-size:0.78rem;color:var(--text-muted);margin-bottom:0.5rem">📧 ${f.email} ${f.phone?'| 📞 '+f.phone:''}</div>
+      <div class="fb-msg">${f.msg}</div>
+      <div style="margin-top:1rem;display:flex;gap:.5rem;flex-wrap:wrap">
+        <button class="btn btn-gold btn-sm" onclick="replyFeedback('${f.id}')">Reply</button>
+        <button class="btn btn-outline btn-sm" onclick="markRead('${f.id}')">Mark Read</button>
+        <button class="btn-danger btn-sm" onclick="deleteFeedback('${f.id}')">Delete</button>
+      </div>
+    </div>`).join('');
+}
+function filterFeedback(f,el){document.querySelectorAll('#admin-feedback .tab').forEach(t=>t.classList.remove('active'));el.classList.add('active');loadAdminFeedback(f);}
+function markRead(id){const f=DB.feedbacks.find(f=>f.id===id);if(f)f.read=true;loadAdminFeedback('all');updateFeedbackBadge();showToast('✅','Marked Read','Feedback marked as read.');}
+function markFeedbackRead(){DB.feedbacks.filter(f=>!f.read).forEach(f=>f.read=true);updateFeedbackBadge();}
+function deleteFeedback(id){const i=DB.feedbacks.findIndex(f=>f.id===id);if(i>-1)DB.feedbacks.splice(i,1);loadAdminFeedback('all');updateFeedbackBadge();showToast('🗑️','Deleted','Feedback message deleted.');}
+function replyFeedback(id){const f=DB.feedbacks.find(f=>f.id===id);if(f)showToast('📧','Reply Sent','Email reply sent to '+f.email);}
+function updateFeedbackBadge(){
+  const count=DB.feedbacks.filter(f=>!f.read).length;
+  const badge=document.getElementById('feedback-badge-count');
+  if(badge){badge.textContent=count;badge.style.display=count>0?'inline-flex':'none';}
+}
+function loadAdminSlotLive(){
+  const el=document.getElementById('admin-slot-live');
+  if(!el)return;
+  el.innerHTML='<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:0.75rem">'+
+    Object.entries(slotState).map(([time,s])=>{
+      const pct=Math.round((s.max-s.avail)/s.max*100);
+      const col=pct>=100?'#F08080':pct>70?'var(--saffron)':pct>40?'var(--gold)':'#6DDA9A';
+      return `<div style="background:rgba(26,18,8,0.8);border:1px solid var(--border);border-radius:8px;padding:10px 12px">
+        <div style="font-family:'Cinzel',serif;font-size:0.7rem;color:var(--gold-pale);margin-bottom:4px">${time}</div>
+        <div style="font-size:0.85rem;color:${col};font-weight:600">${s.avail<=0?'FULL':s.avail+' / '+s.max+' available'}</div>
+        <div class="progress-bar" style="margin-top:6px"><div class="progress-fill" style="width:${pct}%;background:${col}"></div></div>
+      </div>`;
+    }).join('')+'</div>';
+}
+function renderTrendChart(){
+  const el=document.getElementById('trend-chart');
+  if(!el)return;
+  const months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const vals=[180,240,310,420,480,520,680,590,440,380,460,520];
+  const max=Math.max(...vals);
+  el.innerHTML='<div style="display:flex;align-items:flex-end;gap:6px;height:140px">'+
+    months.map((m,i)=>{
+      const h=Math.round(vals[i]/max*100);
+      return `<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer" title="${m}: ${vals[i].toLocaleString('en-IN')} bookings">
+        <div style="width:100%;height:${h}%;background:linear-gradient(to top,var(--gold),var(--saffron));border-radius:3px 3px 0 0;min-height:4px;transition:opacity .2s" onmouseover="this.style.opacity='.7'" onmouseout="this.style.opacity='1'"></div>
+        <div style="font-size:0.62rem;color:var(--text-muted);font-family:'Cinzel',serif">${m}</div>
+      </div>`;
+    }).join('')+'</div>'+
+    '<div style="display:flex;justify-content:space-between;margin-top:.5rem;font-size:0.75rem;color:var(--text-muted)"><span>Total 2025: 5,220 bookings</span><span>Peak: July (680)</span></div>';
+}
+function renderTypeChart(){
+  const el=document.getElementById('type-chart'); if(!el)return;
+  [['Normal Darshan',62,'#6DDA9A'],['VIP Darshan',28,'var(--gold-light)'],['Special Puja',10,'var(--saffron-light)']].forEach(([lbl,pct,col])=>{
+    el.innerHTML+=`<div style="margin-bottom:1.1rem">
+      <div style="display:flex;justify-content:space-between;margin-bottom:4px;font-size:0.82rem"><span style="color:var(--ivory-dark)">${lbl}</span><span style="color:${col};font-weight:600">${pct}%</span></div>
+      <div class="progress-bar"><div class="progress-fill" style="width:${pct}%;background:${col}"></div></div></div>`;
+  });
+}
+function renderStatesChart(){
+  const el=document.getElementById('states-chart'); if(!el)return;
+  [['Odisha',32,'var(--gold)'],['West Bengal',18,'var(--saffron)'],['Maharashtra',14,'#6DDA9A'],['Karnataka',12,'#A0A0E0'],['Others',24,'var(--text-muted)']].forEach(([state,pct,col])=>{
+    el.innerHTML+=`<div style="margin-bottom:1rem">
+      <div style="display:flex;justify-content:space-between;margin-bottom:4px;font-size:0.82rem"><span style="color:var(--ivory-dark)">${state}</span><span style="color:${col};font-weight:600">${pct}%</span></div>
+      <div class="progress-bar"><div class="progress-fill" style="width:${pct}%;background:${col}"></div></div></div>`;
+  });
+}
+
+// ════════════════════════════════════════
+// CONTACT
+// ════════════════════════════════════════
+function sendContact(){
+  const name=document.getElementById('c-name').value.trim();
+  const email=document.getElementById('c-email').value.trim();
+  const phone=document.getElementById('c-phone').value.trim();
+  const subject=document.getElementById('c-subject').value;
+  const rating=document.getElementById('c-rating').value;
+  const msg=document.getElementById('c-msg').value.trim();
+  if(!name||!email||!msg){showAlert('contact-alert','Please fill Name, Email and Message fields.','error');return;}
+  const fb={id:'F'+String(DB.feedbacks.length+1).padStart(3,'0'),name,email,phone,subject,rating,msg,time:new Date().toLocaleString('en-IN',{dateStyle:'short',timeStyle:'short'}),read:false};
+  DB.feedbacks.unshift(fb);
+  updateFeedbackBadge();
+  showAlert('contact-alert','✅ Message sent! Our team will respond within 24 hours. Jai Jagannath! 🙏','success');
+  ['c-name','c-email','c-phone','c-msg'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('c-rating').value='';
+  showToast('💬','Message Received','Your feedback has been sent to the temple admin team.');
+}
+
+// ════════════════════════════════════════
+// TOAST & ALERTS
+// ════════════════════════════════════════
+let toastTimer=null;
+function showToast(icon,title,msg,type='success'){
+  const t=document.getElementById('toast');
+  document.getElementById('toast-icon').textContent=icon;
+  document.getElementById('toast-title').textContent=title;
+  document.getElementById('toast-msg').textContent=msg;
+  t.className='toast '+(type==='error'?'error':'success')+' show';
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(hideToast,4500);
+}
+function hideToast(){document.getElementById('toast').classList.remove('show');}
+function showAlert(id,msg,type){
+  const el=document.getElementById(id);
+  el.innerHTML=`<div class="alert alert-${type}">${msg}</div>`;
+  setTimeout(()=>el.innerHTML='',7000);
+}
+
+// ════════════════════════════════════════
+// SCROLL REVEAL
+// ════════════════════════════════════════
+const revObserver=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});
+},{threshold:0.12});
+document.querySelectorAll('.scroll-reveal').forEach(el=>revObserver.observe(el));
+
+// ════════════════════════════════════════
+// INIT
+// ════════════════════════════════════════
+document.addEventListener('DOMContentLoaded',()=>{
+  const today=new Date().toISOString().split('T')[0];
+  const di=document.getElementById('b-date');
+  if(di)di.min=today;
+  const scd=document.getElementById('slot-config-date');
+  if(scd){scd.min=today;}
+  updateFeedbackBadge();
+  renderGallery('all');
+});
+</script>
+</body>
+</html>
